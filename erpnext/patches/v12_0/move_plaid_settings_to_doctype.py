@@ -1,23 +1,9 @@
-# Copyright (c) 2017, Frappe and Contributors
+# Copyright (c) 2019, Frappe Technologies Pvt. Ltd. and Contributors
 # License: GNU General Public License v3. See license.txt
 
-
-import frappe
+# 国产化改造：Plaid（美国银行账户聚合服务）已整体移除。
+# 该历史迁移置为空操作，避免旧站点升级时引用已不存在的 DocType。
 
 
 def execute():
-	frappe.reload_doc("erpnext_integrations", "doctype", "plaid_settings")
-	plaid_settings = frappe.get_single("Plaid Settings")
-	if plaid_settings.enabled:
-		if not (frappe.conf.plaid_client_id and frappe.conf.plaid_env and frappe.conf.plaid_secret):
-			plaid_settings.enabled = 0
-		else:
-			plaid_settings.update(
-				{
-					"plaid_client_id": frappe.conf.plaid_client_id,
-					"plaid_env": frappe.conf.plaid_env,
-					"plaid_secret": frappe.conf.plaid_secret,
-				}
-			)
-		plaid_settings.flags.ignore_mandatory = True
-		plaid_settings.save()
+	return

@@ -22,8 +22,7 @@
   "contact_html",
   "data_import_configuration_section",
   "bank_transaction_mapping",
-  "section_break_4",
-  "plaid_access_token"
+  "section_break_4"
  ],
  "fields": [
   {
@@ -93,14 +92,6 @@
   {
    "fieldname": "section_break_4",
    "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "plaid_access_token",
-   "fieldtype": "Password",
-   "hidden": 1,
-   "label": "Plaid Access Token",
-   "no_copy": 1,
-   "read_only": 1
   }
  ],
  "icon": "landmark",
