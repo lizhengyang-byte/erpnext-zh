@@ -81104,4 +81104,682 @@ msgstr "{ref_doctype} {ref_name}的状态为{status}."
 #, python-brace-format
 msgid "{} invoices"
 msgstr "{} 发票"
+#: erpnext/setup/doctype/employee/employee.py:726
+#, python-brace-format
+msgid "A user with email {0} already exists. Link that user to the Employee instead."
+msgstr "邮箱为 {0} 的用户已存在，请将该用户关联到该员工。"
 
+#: erpnext/manufacturing/doctype/bom/bom_list.js:9
+msgctxt "BOM"
+msgid "Active"
+msgstr "启用"
+
+#: islands/src/bom_browser/components/BomTree.vue:36
+#: islands/src/bom_browser/components/ExplodedTable.vue:36
+#, python-brace-format
+msgid "Actual qty in all warehouses of {0}"
+msgstr "{0} 在所有仓库的实际数量"
+
+#. Label of the allocate_by_item_wise_tax (Check) field in DocType 'Purchase
+#. Taxes and Charges'
+#: erpnext/accounts/doctype/purchase_taxes_and_charges/purchase_taxes_and_charges.json:305
+msgid "Allocate by Item-wise Tax"
+msgstr "按物料税费分摊"
+
+#: erpnext/accounts/doctype/budget/budget.py:590
+#, python-brace-format
+msgid "Another transaction changed the committed amount of Budget {0}. Please try again."
+msgstr "其他事务已改变预算 {0} 的已承诺金额，请重试。"
+
+#: islands/src/bom_browser/BomBrowser.vue:32
+msgid "BOM Browser"
+msgstr "物料清单浏览器"
+
+#: erpnext/manufacturing/page/bom_browser/bom_browser.py:58
+#: islands/src/bom_browser/BomView.vue:153
+#, python-brace-format
+msgid "BOM {0} not found"
+msgstr "未找到物料清单 {0}"
+
+#: islands/src/bom_browser/components/NodeDetail.vue:134
+#, python-brace-format
+msgid "Browse {0}"
+msgstr "浏览 {0}"
+
+#: erpnext/stock/doctype/stock_entry/services/carried_cost.py:261
+#, python-brace-format
+msgid "Cancel {0} first. They carry the cost of {1} into the finished good."
+msgstr "请先取消 {0}，它们将 {1} 的成本带入成品。"
+
+#: erpnext/assets/doctype/asset_repair/asset_repair_list.js:9
+msgctxt "Asset Repair"
+msgid "Cancelled"
+msgstr "已取消"
+
+#: erpnext/setup/doctype/transaction_deletion_record/transaction_deletion_record.py:202
+#, python-brace-format
+msgid "Cannot delete {0}, it is in the Excluded DocTypes list"
+msgstr "无法删除 {0}，它在排除单据类型列表中"
+
+#: erpnext/accounts/doctype/payment_entry/payment_entry.py:496
+#, python-brace-format
+msgid "Cannot pay {0} against a net negative outstanding. Receive the balance against the negative documents on their own."
+msgstr "无法核销 {0}，其净未结余额为负，请对负余额单据单独收款。"
+
+#: erpnext/stock/stock_ledger.py:3013
+#, python-brace-format
+msgid "Cannot repost renamed Stock Ledger Entry {0}: {1} entries have the same item, warehouse, posting datetime and creation"
+msgstr "无法重算已改名的库存台账 {0}：有 {1} 条分录的物料、仓库、过账时间与创建时间相同"
+
+#: erpnext/quality_management/doctype/quality_meeting/quality_meeting_list.js:7
+msgctxt "Quality Meeting"
+msgid "Close"
+msgstr "关闭"
+
+#: erpnext/stock/doctype/delivery_note/delivery_note_list.js:18
+msgctxt "Delivery Note"
+msgid "Closed"
+msgstr "已关闭"
+
+#: islands/src/bom_browser/components/BomTree.vue:67
+#, python-brace-format
+msgid "Collapse {0}"
+msgstr "收起 {0}"
+
+#. Label of the commitment_version (Int) field in DocType 'Budget'
+#: erpnext/accounts/doctype/budget/budget.json:272
+msgid "Commitment Version"
+msgstr "承诺版本"
+
+#: erpnext/manufacturing/page/plant_builder/components/run/StageStep.vue:36
+#, python-brace-format
+msgid "Complete {0}"
+msgstr "完成 {0}"
+
+#: erpnext/assets/doctype/asset_repair/asset_repair_list.js:7
+msgctxt "Asset Repair"
+msgid "Completed"
+msgstr "已完成"
+
+#: erpnext/manufacturing/page/plant_builder/components/run/EntryLog.vue:17
+#, python-brace-format
+msgid "Consumption · {0}"
+msgstr "消耗 · {0}"
+
+#: islands/src/bom_browser/components/NodeDetail.vue:59
+msgid "Conversion"
+msgstr "转化"
+
+#: erpnext/stock/doctype/stock_entry/services/carried_cost.py:265
+msgid "Cost Carried Forward"
+msgstr "结转成本"
+
+#: erpnext/stock/doctype/stock_entry/services/carried_cost.py:225
+#, python-brace-format
+msgid "Cost carried from {0}"
+msgstr "自 {0} 结转的成本"
+
+#: islands/src/bom_browser/BomView.vue:131
+#, python-brace-format
+msgid "Cost for {0} {1}"
+msgstr "{0} {1} 的成本"
+
+#: erpnext/manufacturing/doctype/bom/bom.js:243
+msgid "Cost goes to the Last Step"
+msgstr "成本计入末道工序"
+
+#: islands/src/bom_browser/BomView.vue:154
+#, python-brace-format
+msgid "Could not load BOM {0}"
+msgstr "无法加载物料清单 {0}"
+
+#: islands/src/bom_browser/BomList.vue:47
+msgid "Could not load BOMs"
+msgstr "无法加载物料清单"
+
+#: erpnext/stock/doctype/warehouse/warehouse.py:152
+#, python-brace-format
+msgid "Customer cannot be changed for Warehouse {0} as it has stock transactions"
+msgstr "仓库 {0} 已有库存交易，不能更改客户"
+
+#: erpnext/manufacturing/doctype/bom/bom_list.js:7
+msgctxt "BOM"
+msgid "Default"
+msgstr "默认"
+
+#: erpnext/buying/doctype/purchase_order/purchase_order_list.js:20
+msgctxt "Purchase Order"
+msgid "Delivered"
+msgstr "已交付"
+
+#: erpnext/accounts/doctype/sales_invoice/services/fixed_assets.py:112
+msgid "Depreciation After Sale"
+msgstr "出售后折旧"
+
+#: erpnext/stock/doctype/item/item_series.py:113
+#, python-brace-format
+msgid "Did you mean {0}?"
+msgstr "是否指 {0}？"
+
+#: erpnext/stock/doctype/batch/batch_list.js:5
+msgctxt "Batch"
+msgid "Disabled"
+msgstr "停用"
+
+#: erpnext/manufacturing/page/plant_builder/components/run/StageStep.vue:77
+#, python-brace-format
+msgid "Done {0} {1}"
+msgstr "已完成 {0} {1}"
+
+#: erpnext/manufacturing/doctype/work_order/services/plant_run/actions.py:226
+#, python-brace-format
+msgid "Done, Process Loss and Pending must add up to the lot quantity of {0} {1}"
+msgstr "已完成、加工损耗与待处理之和必须等于 {0} {1} 的批次数量"
+
+#: erpnext/assets/doctype/asset/asset_list.js:28
+msgctxt "Asset"
+msgid "Draft"
+msgstr "草稿"
+
+#: erpnext/accounts/doctype/dunning_letter_text/dunning_letter_text.py:73
+#, python-brace-format
+msgid "Dunning Letter Text of Dunning Type {0} could not be rendered: {1}"
+msgstr "催款类型 {0} 的催款函正文无法生成：{1}"
+
+#: erpnext/manufacturing/doctype/work_order/services/plant_run/actions.py:210
+msgid "Enter a number for each quantity"
+msgstr "每项数量均需填写数字"
+
+#: erpnext/accounts/doctype/payment_order/payment_order.py:360
+#, python-brace-format
+msgid "Exchange rate from {0} to {1} on {2} is required to create Journal Entries"
+msgstr "创建日记账凭证需要 {2} 的 {0} 兑 {1} 汇率"
+
+#: erpnext/setup/doctype/transaction_deletion_record/transaction_deletion_record.py:203
+msgid "Excluded DocType"
+msgstr "排除单据类型"
+
+#: islands/src/bom_browser/components/BomTree.vue:68
+#, python-brace-format
+msgid "Expand {0}"
+msgstr "展开 {0}"
+
+#: erpnext/stock/doctype/batch/batch_list.js:11
+msgctxt "Batch"
+msgid "Expired"
+msgstr "已过期"
+
+#: islands/src/bom_browser/BomView.vue:159
+msgid "Exploded Materials"
+msgstr "展开物料"
+
+#: erpnext/stock/doctype/repost_item_valuation/repost_item_valuation_list.js:14
+msgctxt "Repost Item Valuation"
+msgid "Failed"
+msgstr "失败"
+
+#: erpnext/stock/doctype/inventory_dimension/inventory_dimension.py:81
+#, python-brace-format
+msgid "Fetch Value From {0} is not a {1} field of the parent document"
+msgstr "取值来源 {0} 不是主文档的 {1} 字段"
+
+#: islands/src/bom_browser/BomView.vue:231
+msgid "Find in tree"
+msgstr "在树中查找"
+
+#: islands/src/bom_browser/BomView.vue:230
+msgid "Find item or BOM"
+msgstr "查找物料或物料清单"
+
+#: erpnext/manufacturing/doctype/work_order/services/plant_run/lot.py:110
+msgid "Finish some of the quantity in the stages before this one first"
+msgstr "请先完成前序工序的部分数量"
+
+#: erpnext/manufacturing/page/plant_builder/components/run/StageOutput.vue:191
+msgid "Finished in a new lot"
+msgstr "新批次完工"
+
+#: islands/src/bom_browser/BomView.vue:50
+#, python-brace-format
+msgid "For {0} {1}"
+msgstr "用于 {0} {1}"
+
+#. Label of the has_carried_cost (Check) field in DocType 'Landed Cost Taxes
+#. and Charges'
+#: erpnext/stock/doctype/landed_cost_taxes_and_charges/landed_cost_taxes_and_charges.json:99
+msgid "Has Carried Cost"
+msgstr "已结转成本"
+
+#: islands/src/bom_browser/components/NodeDetail.vue:48
+msgid "In BOM"
+msgstr "在物料清单中"
+
+#: erpnext/stock/doctype/repost_item_valuation/repost_item_valuation_list.js:12
+msgctxt "Repost Item Valuation"
+msgid "In Progress"
+msgstr "进行中"
+
+#: erpnext/selling/doctype/product_bundle/product_bundle_list.js:20
+msgctxt "Product Bundle"
+msgid "Inactive"
+msgstr "不活跃"
+
+#: erpnext/setup/utils.py:294
+msgid "Incompatible Payments app version detected. Please update the Payments app."
+msgstr "检测到不兼容的 Payments 应用版本，请更新 Payments 应用。"
+
+#: erpnext/stock/doctype/item/item_series.py:51
+#, python-brace-format
+msgid "It contains {0}, which cannot be used. Use only letters, numbers, spaces and {1}."
+msgstr "内容含 {0}，不可使用。仅允许字母、数字、空格与 {1}。"
+
+#: erpnext/stock/doctype/item/item_series.py:69
+#, python-brace-format
+msgid "It has more than one running number ({0}), but only the first one is used. Keep only one."
+msgstr "存在多个流水号（{0}），仅第一个生效，请只保留一个。"
+
+#: erpnext/manufacturing/doctype/job_card/job_card.py:2315
+#, python-brace-format
+msgid "Job Card {0} is paused. Resume it instead."
+msgstr "生产任务单 {0} 已暂停，请改为恢复。"
+
+#: erpnext/manufacturing/doctype/job_card/job_card.py:1916
+#, python-brace-format
+msgid "Job Card {0} still has a running time log. Set its To Time, then resume."
+msgstr "生产任务单 {0} 仍有未结束的计时记录，请先填写结束时间再恢复。"
+
+#: islands/src/bom_browser/BomView.vue:126
+msgid "Levels"
+msgstr "层级"
+
+#: erpnext/accounts/doctype/financial_report_template/financial_report_validation.py:658
+#, python-brace-format
+msgid "Method '{0}' must be registered in the {1} hook, whitelisted and permit GET requests."
+msgstr "方法 '{0}' 须注册于 {1} 钩子、加入白名单并允许 GET 请求。"
+
+#: erpnext/accounts/doctype/financial_report_template/financial_report_validation.py:64
+#, python-brace-format
+msgid "Method {0} is not registered in the {1} hook"
+msgstr "方法 {0} 未注册于 {1} 钩子"
+
+#: erpnext/accounts/doctype/pos_invoice/pos_invoice.py:891
+#, python-brace-format
+msgid "No Payment Gateway Account is configured for account {0}"
+msgstr "科目 {0} 未配置支付网关账户"
+
+#: islands/src/bom_browser/components/OperationsTable.vue:21
+msgid "No operations in this BOM"
+msgstr "此物料清单无工序"
+
+#: islands/src/bom_browser/BomList.vue:81
+msgid "No submitted BOM found"
+msgstr "未找到已提交的物料清单"
+
+#: erpnext/selling/page/point_of_sale/pos_item_selector.js:247
+msgid "Non stock item"
+msgstr "非库存物料"
+
+#: erpnext/manufacturing/page/bom_browser/bom_browser.py:105
+#, python-brace-format
+msgid "Not permitted to read BOM {0}"
+msgstr "无权读取物料清单 {0}"
+
+#: islands/src/bom_browser/BomView.vue:255
+#, python-brace-format
+msgid "Nothing in this BOM matches {0}"
+msgstr "此物料清单中没有与 {0} 匹配的内容"
+
+#: erpnext/manufacturing/doctype/production_plan/production_plan.py:253
+msgid "Nothing to Produce"
+msgstr "无待生产内容"
+
+#: erpnext/selling/doctype/customer/customer_list.js:14
+msgctxt "Customer"
+msgid "On Hold"
+msgstr "挂起"
+
+#. Description of the 'Skip Semi-Finished Goods' (Check) field in DocType 'BOM
+#. Creator'
+#: erpnext/manufacturing/doctype/bom_creator/bom_creator.json:117
+msgid "Only the last stage makes an item. The other stages consume their raw materials, and their cost goes into the finished good."
+msgstr "仅末道工序产出物料，其余工序消耗原材料，其成本计入成品。"
+
+#. Description of the 'Skip Semi-Finished Goods' (Check) field in DocType 'BOM'
+#. Description of the 'Skip Semi-Finished Goods' (Check) field in DocType 'Job
+#. Card'
+#. Description of the 'Skip Semi-Finished Goods' (Check) field in DocType 'Work
+#. Order'
+#: erpnext/manufacturing/doctype/bom/bom.json:649
+#: erpnext/manufacturing/doctype/job_card/job_card.json:633
+#: erpnext/manufacturing/doctype/work_order/work_order.json:617
+msgid "Only the last step makes an item. The other steps consume their raw materials, and their cost goes into the item of the last step."
+msgstr "仅末道工序产出物料，其余工序消耗原材料，其成本计入末道工序的物料。"
+
+#: erpnext/quality_management/doctype/quality_meeting/quality_meeting_list.js:5
+msgctxt "Quality Meeting"
+msgid "Open"
+msgstr "打开"
+
+#: islands/src/bom_browser/BomBrowser.vue:37
+msgid "Open BOM"
+msgstr "打开物料清单"
+
+#: erpnext/accounts/doctype/payment_request/payment_request.py:185
+#, python-brace-format
+msgid "Payment Account {0} is not configured under Payment Gateway {1} for company {2}"
+msgstr "公司 {2} 的支付网关 {1} 下未配置支付账户 {0}"
+
+#: erpnext/accounts/utils.py:1639
+msgid "Payment Gateway Account not created, please create one under a Payment Gateway manually."
+msgstr "未创建支付网关账户，请在支付网关下手工创建。"
+
+#: erpnext/assets/doctype/asset_repair/asset_repair_list.js:5
+msgctxt "Asset Repair"
+msgid "Pending"
+msgstr "待处理"
+
+#: islands/src/bom_browser/components/BomTree.vue:114
+#: islands/src/bom_browser/components/NodeDetail.vue:22
+msgid "Phantom"
+msgstr "虚拟"
+
+#: islands/src/bom_browser/BomList.vue:34
+msgid "Pick a BOM to see every level of it."
+msgstr "选择物料清单以查看其全部层级。"
+
+#: erpnext/stock/doctype/item/item_series.py:154
+#, python-brace-format
+msgid "Please correct {0} in the {1} section of the {2} tab. {3} has these problems:"
+msgstr "请在 {2} 页签的 {1} 分区修正 {0}。{3} 存在以下问题："
+
+#: islands/src/bom_browser/components/BomTree.vue:33
+msgid "Qty in BOM"
+msgstr "物料清单数量"
+
+#: islands/src/bom_browser/BomView.vue:199
+#, python-brace-format
+msgid "Qty to Produce ({0})"
+msgstr "待产数量（{0}）"
+
+#: islands/src/bom_browser/BomView.vue:260
+msgid "Quantities are in the BOM row's UOM. The stock UOM equivalent is shown below when it differs."
+msgstr "数量以物料清单行的计量单位计，折算为库存计量单位的结果在下方显示。"
+
+#: erpnext/manufacturing/doctype/work_order/services/plant_run/actions.py:223
+#: erpnext/manufacturing/page/plant_builder/components/run/StageOutput.vue:102
+msgid "Quantities cannot be negative"
+msgstr "数量不能为负"
+
+#: erpnext/manufacturing/page/plant_builder/components/run/StageOutput.vue:95
+#, python-brace-format
+msgid "Quantity Done ({0})"
+msgstr "已完成数量（{0}）"
+
+#: erpnext/manufacturing/page/plant_builder/components/run/StageOutput.vue:28
+#, python-brace-format
+msgid "Quantity Done cannot be greater than {0}"
+msgstr "已完成数量不能大于 {0}"
+
+#: erpnext/controllers/status_updater.py:687
+msgid "Quantity Exceeded"
+msgstr "数量超限"
+
+#: erpnext/stock/doctype/repost_item_valuation/repost_item_valuation_list.js:9
+msgctxt "Repost Item Valuation"
+msgid "Queued"
+msgstr "已排队"
+
+#: erpnext/stock/doctype/material_request/material_request_list.js:50
+#: erpnext/stock/doctype/material_request/material_request_list.js:58
+msgctxt "Material Request"
+msgid "Received"
+msgstr "已接收"
+
+#: erpnext/accounts/doctype/sales_invoice/services/fixed_assets.py:105
+#, python-brace-format
+msgid "Row #{0}: Asset {1} has a depreciation entry dated {2}, after its sale date {3}. Cancel the depreciation entries made after the sale before you cancel this return."
+msgstr "第 {0} 行：资产 {1} 存在日期为 {2} 的折旧分录，晚于其出售日期 {3}。取消本次退货前，请先取消出售后产生的折旧分录。"
+
+#: erpnext/accounts/doctype/sales_invoice/services/fixed_assets.py:64
+#, python-brace-format
+msgid "Row #{0}: Asset {1} is not an asset of Item {2} in Company {3}"
+msgstr "第 {0} 行：资产 {1} 不是公司 {3} 中物料 {2} 的资产"
+
+#: erpnext/accounts/services/child_item_update.py:425
+#, python-brace-format
+msgid "Row #{0}: Cannot change the item of an existing row from {1} to {2}. Remove the row and add a new one instead."
+msgstr "第 {0} 行：不能将已有行的物料由 {1} 改为 {2}，请删除该行后新增。"
+
+#: erpnext/controllers/status_updater.py:678
+#, python-brace-format
+msgid "Row #{0}: Item {1} exceeds the quantity in {2} {3} by {4} {5}, counting all documents made against it."
+msgstr "第 {0} 行：物料 {1} 超出 {2} {3} 中的数量 {4} {5}（已计入其全部相关单据）。"
+
+#: erpnext/manufacturing/doctype/work_order/work_order.py:693
+#, python-brace-format
+msgid "Row #{0}: Source Warehouse is required for item {1} before Submit"
+msgstr "第 {0} 行：提交前须为物料 {1} 指定源仓库"
+
+#: erpnext/accounts/doctype/shipping_rule/shipping_rule.py:266
+#, python-brace-format
+msgid "Row #{0}: tax cannot be charged on the shipping charge in row #{1}. Select the Taxes and Charges Template again to add the shipping charge after the taxes, or add shipping as a service item to charge tax on it."
+msgstr "第 {0} 行：无法对第 {1} 行的运费计税。请重新选择税费模板，使运费在税费之后添加；或将运费作为服务类物料添加以便计税。"
+
+#: erpnext/manufacturing/doctype/job_card/job_card.py:1919
+msgid "Running Time Log"
+msgstr "进行中的计时记录"
+
+#: islands/src/bom_browser/BomList.vue:38
+msgid "Search BOM or item"
+msgstr "搜索物料清单或物料"
+
+#: islands/src/bom_browser/BomList.vue:39
+msgid "Search BOMs"
+msgstr "搜索物料清单"
+
+#. Label of the set_by_shipping_rule (Check) field in DocType 'Purchase Taxes
+#. and Charges'
+#. Label of the set_by_shipping_rule (Check) field in DocType 'Sales Taxes and
+#. Charges'
+#: erpnext/accounts/doctype/purchase_taxes_and_charges/purchase_taxes_and_charges.json:286
+#: erpnext/accounts/doctype/sales_taxes_and_charges/sales_taxes_and_charges.json:252
+msgid "Set by Shipping Rule"
+msgstr "由运费规则设置"
+
+#: erpnext/stock/doctype/shipment/shipment.js:304
+#, python-brace-format
+msgid "Set your full name, email and phone or mobile number in {0} to continue."
+msgstr "请在 {0} 中填写全名、邮箱及电话或手机号后继续。"
+
+#: erpnext/accounts/doctype/shipping_rule/shipping_rule.py:268
+msgid "Shipping Charge Taxed"
+msgstr "运费已计税"
+
+#: erpnext/accounts/doctype/shipping_rule/shipping_rule.js:31
+msgid "Shipping charges are added after the taxes, so no tax is charged on them. To charge tax on shipping, add it to the transaction as a service item instead."
+msgstr "运费在税费之后添加，故不对其计税。如需对运费计税，请将其作为服务类物料加入单据。"
+
+#: islands/src/bom_browser/BomView.vue:129
+msgid "Short for This Run"
+msgstr "本次短缺"
+
+#: islands/src/bom_browser/components/ExplodedTable.vue:43
+#: islands/src/bom_browser/components/NodeDetail.vue:113
+msgid "Shortage"
+msgstr "短缺"
+
+#. Label of the skip_semi_finished_goods (Check) field in DocType 'BOM'
+#. Label of the skip_semi_finished_goods (Check) field in DocType 'BOM Creator'
+#. Label of the skip_semi_finished_goods (Check) field in DocType 'Job Card'
+#. Label of the skip_semi_finished_goods (Check) field in DocType 'Work Order'
+#: erpnext/manufacturing/doctype/bom/bom.json:652
+#: erpnext/manufacturing/doctype/bom_creator/bom_creator.json:120
+#: erpnext/manufacturing/doctype/job_card/job_card.json:638
+#: erpnext/manufacturing/doctype/work_order/work_order.json:622
+msgid "Skip Semi-Finished Goods"
+msgstr "跳过半成品"
+
+#: erpnext/stock/doctype/material_request/material_request_list.js:6
+msgctxt "Material Request"
+msgid "Stopped"
+msgstr "已停止"
+
+#: islands/src/bom_browser/BomView.vue:158
+msgid "Structure"
+msgstr "结构"
+
+#: islands/src/bom_browser/BomView.vue:127
+msgid "Sub-assemblies"
+msgstr "子装配件"
+
+#: islands/src/bom_browser/components/NodeDetail.vue:21
+msgid "Sub-assembly"
+msgstr "子装配件"
+
+#: erpnext/assets/doctype/asset/asset_list.js:26
+msgctxt "Asset"
+msgid "Submitted"
+msgstr "已提交"
+
+#: erpnext/manufacturing/doctype/bom/bom_list.js:5
+msgctxt "BOM"
+msgid "Template"
+msgstr "模板"
+
+#: erpnext/stock/doctype/item/item_series.py:62
+#, python-brace-format
+msgid "The running number {0} must be separated from the text next to it by a dot (.). Write it as {1}."
+msgstr "流水号 {0} 须与其相邻文本以点号（.）分隔，应写为 {1}。"
+
+#: erpnext/stock/doctype/item/item_series.py:134
+#, python-brace-format
+msgid "There are no letters or numbers before the running number, so every {0} would look like {1} for every item. Add a prefix before it, for example {2}."
+msgstr "流水号前无字母或数字，各物料的 {0} 都会是 {1}，请在其前加前缀，例如 {2}。"
+
+#: erpnext/manufacturing/doctype/job_card/job_card.js:163
+msgid "This makes a Stock Entry that consumes the materials of this Job Card. Their cost goes into the item of the Last Step."
+msgstr "将生成一张物料移动单，消耗本生产任务单的物料，其成本计入末道工序的物料。"
+
+#: islands/src/bom_browser/components/NodeDetail.vue:113
+msgid "To Make"
+msgstr "待生产"
+
+#: islands/src/bom_browser/components/ExplodedTable.vue:99
+#: islands/src/bom_browser/components/OperationsTable.vue:70
+#, python-brace-format
+msgid "Total {0}"
+msgstr "合计 {0}"
+
+#: erpnext/buying/doctype/supplier_scorecard/supplier_scorecard_list.js:14
+msgctxt "Supplier Scorecard"
+msgid "Unknown"
+msgstr "未知"
+
+#: islands/src/bom_browser/components/ExplodedTable.vue:33
+msgid "Used In"
+msgstr "用于"
+
+#: islands/src/bom_browser/BomView.vue:152
+#, python-brace-format
+msgid "You do not have permission to read BOM {0}"
+msgstr "您无权读取物料清单 {0}"
+
+#: erpnext/controllers/accounts_controller.py:1263
+#, python-brace-format
+msgid "You need read permission on {0} and {1} to get advances."
+msgstr "获取预付款需对 {0} 与 {1} 有读取权限。"
+
+#: islands/src/bom_browser/components/OperationsTable.vue:46
+#, python-brace-format
+msgid "level {0}"
+msgstr "第 {0} 层"
+
+#: islands/src/bom_browser/BomList.vue:62
+#: islands/src/bom_browser/BomView.vue:191
+#, python-brace-format
+msgid "makes {0} {1}"
+msgstr "产出 {0} {1}"
+
+#: islands/src/bom_browser/components/NodeDetail.vue:53
+#, python-brace-format
+msgid "per {0} {1}"
+msgstr "每 {0} {1}"
+
+#: islands/src/bom_browser/components/OperationsTable.vue:46
+msgid "top level"
+msgstr "顶层"
+
+#: erpnext/accounts/services/advances.py:550
+#, python-brace-format
+msgid "{0} account {1} does not belong to company {2}"
+msgstr "{0} 科目 {1} 不属于公司 {2}"
+
+#: erpnext/accounts/doctype/dunning_letter_text/dunning_letter_text.py:84
+#, python-brace-format
+msgid "{0} cannot be used in Dunning Letter Text"
+msgstr "{0} 不可用于催款函正文"
+
+#: erpnext/stock/doctype/item/item_series.py:86
+#, python-brace-format
+msgid "{0} is missing an opening {{ or a closing }}."
+msgstr "{0} 缺少开括号 {{ 或闭括号 }}。"
+
+#: erpnext/stock/doctype/item/item_series.py:109
+#, python-brace-format
+msgid "{0} is not a field of {1}, so it would be left blank."
+msgstr "{0} 不是 {1} 的字段，将留空。"
+
+#: erpnext/accounts/default_accounts.py:349
+#, python-brace-format
+msgid "{0} is not a valid default account purpose"
+msgstr "{0} 不是有效的默认科目用途"
+
+#: erpnext/manufacturing/doctype/bom/bom.py:447
+#, python-brace-format
+msgid "{0} is the Last Step, so move it to the end. With Skip Semi-Finished Goods, the steps after it have no item to carry their cost to."
+msgstr "{0} 是末道工序，应移至末尾。启用“跳过半成品”时，其后的工序没有可承接成本的物料。"
+
+#: islands/src/bom_browser/components/ExplodedTable.vue:96
+#, python-brace-format
+msgid "{0} materials"
+msgstr "{0} 种物料"
+
+#: islands/src/bom_browser/components/OperationsTable.vue:15
+#, python-brace-format
+msgid "{0} min"
+msgstr "{0} 分钟"
+
+#: erpnext/stock/doctype/item/item_series.py:92
+#, python-brace-format
+msgid "{0} must be on its own between dots, otherwise it is left blank. Write it as {1}."
+msgstr "{0} 须以点号单独分隔，否则将留空。应写为 {1}。"
+
+#: islands/src/bom_browser/components/OperationsTable.vue:68
+#, python-brace-format
+msgid "{0} operations"
+msgstr "{0} 道工序"
+
+#: islands/src/bom_browser/BomView.vue:134
+#, python-brace-format
+msgid "{0} per {1}"
+msgstr "每 {1} {0}"
+
+#: islands/src/bom_browser/components/ExplodedTable.vue:97
+#, python-brace-format
+msgid "{0} short"
+msgstr "短缺 {0}"
+
+#: erpnext/manufacturing/doctype/bom/bom.py:470
+#, python-brace-format
+msgid "{0}: Batch Split needs an item to split, so untick Batch Split."
+msgstr "{0}：批次拆分需指定待拆物料，请取消勾选“批次拆分”。"
+
+#: erpnext/setup/doctype/transaction_deletion_record/transaction_deletion_record.py:563
+#, python-brace-format
+msgid "{0}: Excluded DocType"
+msgstr "{0}：排除单据类型"
+
+#: erpnext/manufacturing/doctype/bom/bom.py:464
+#, python-brace-format
+msgid "{0}: a subcontracted step must make an item, so untick Is Subcontracted."
+msgstr "{0}：委外工序必须产出物料，请取消勾选“是否委外”。"

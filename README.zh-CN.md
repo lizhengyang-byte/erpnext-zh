@@ -30,12 +30,12 @@ ERPNext 是一套 100% 开源的 ERP 系统，用于支撑企业日常经营。
 
 | 文件 | 说明 |
 | --- | --- |
-| `erpnext/locale/zh.po` | 简体中文语言包，13,276 条词条全部译出（原为 10,963 条，覆盖率 82.6%） |
-| `erpnext/locale/zh_TW.po` | 繁体中文语言包，补齐 2,306 条未译词条（以简体译文经台湾正体用语转换） |
+| `erpnext/locale/zh.po` | 简体中文语言包，13,415 条词条全部译出（原为 10,963 条，覆盖率 82.6%；另补入 `main.pot` 独有词条 139 条） |
+| `erpnext/locale/zh_TW.po` | 繁体中文语言包，同规模补齐（2,306 条未译 + 139 条 pot 独有，以简体译文经台湾正体用语转换） |
 | `README.zh-CN.md` | 本中文说明 |
 
 - 仅修改 `.po` 翻译文件，未触碰任何 Python / JavaScript / JSON 源代码。
-- 词条顺序、msgid、占位符（`{0}`、`{1}`、`%(name)s`、`%s`、`%d`）与上游一一对应，`msgfmt` 可正常编译。
+- 词条顺序、msgid、msgctxt、占位符（`{0}`、`{1}`、`%(name)s`、`%s`、`%d`）与上游一一对应，`msgfmt` 可正常编译；新增块零格式错误。
 - 术语沿用社区既有译法：Sales Order=销售订单、Purchase Order=采购订单、Item=物料、Stock Entry=物料移动、Delivery Note=销售出库、Journal Entry=日记账凭证、Payment Entry=收付款凭证、Work Order=生产工单、BOM=物料清单、Valuation Rate=成本价、Stock Reconciliation=库存调账、Repost Item Valuation=物料成本价追溯调整等。
 
 ### 启用方式
