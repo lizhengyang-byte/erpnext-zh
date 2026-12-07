@@ -1,10 +1,7 @@
 import frappe
 
-from erpnext.regional.united_arab_emirates.setup import make_custom_fields
+# 国产化改造：对应国家区域化实现已移除，本迁移置为空操作。
 
 
 def execute():
-	if not frappe.db.get_value("Company", {"country": "United Arab Emirates"}):
-		return
-
-	make_custom_fields()
+	return

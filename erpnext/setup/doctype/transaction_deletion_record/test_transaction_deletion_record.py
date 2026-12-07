@@ -800,8 +800,6 @@ class TestTransactionDeletionRecord(ERPNextTestSuite):
 			"Email Account",
 			"Communication",
 			"Email Digest",
-			"UAE VAT Settings",
-			"South Africa VAT Settings",
 			"Shareholder",
 			"Vehicle",
 			"Plant Floor",

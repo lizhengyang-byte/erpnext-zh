@@ -1,11 +1,8 @@
 import frappe
 
-from erpnext.utilities.doctype.video.video import get_id_from_url
+# 国产化改造：YouTube 视频子系统（Video / Video Settings / YouTube Interactions）已整体移除，
+# 本迁移置为空操作。
 
 
 def execute():
-	frappe.reload_doc("utilities", "doctype", "video")
-
-	for video in frappe.get_all("Video", fields=["name", "url", "youtube_video_id"]):
-		if video.url and not video.youtube_video_id:
-			frappe.db.set_value("Video", video.name, "youtube_video_id", get_id_from_url(video.url))
+	return

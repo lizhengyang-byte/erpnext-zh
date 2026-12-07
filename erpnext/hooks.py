@@ -468,30 +468,10 @@ doc_events = {
 		"on_update": "erpnext.crm.utils.disable_opportunity_creation_on_contact_us_disabled",
 	},
 	"Sales Invoice": {
-		"on_submit": [
-			"erpnext.regional.italy.utils.sales_invoice_on_submit",
-		],
-		"on_cancel": [
-			"erpnext.regional.italy.utils.sales_invoice_on_cancel",
-		],
 		"on_trash": "erpnext.regional.check_deletion_permission",
-	},
-	"Purchase Invoice": {
-		"validate": [
-			"erpnext.regional.united_arab_emirates.utils.update_grand_total_for_rcm",
-			"erpnext.regional.united_arab_emirates.utils.validate_returns",
-		],
 	},
 	"Payment Entry": {
 		"on_trash": "erpnext.regional.check_deletion_permission",
-	},
-	"Company": {
-		"after_rename": "erpnext.regional.rename_vat_settings",
-	},
-	"Address": {
-		"validate": [
-			"erpnext.regional.italy.utils.set_state_code",
-		],
 	},
 	"Contact": {
 		"on_trash": "erpnext.support.doctype.issue.issue.update_issue",
@@ -566,7 +546,6 @@ scheduler_events = {
 		"erpnext.utilities.bulk_transaction.retry",
 		"erpnext.projects.doctype.project.project.collect_project_status",
 		"erpnext.projects.doctype.project.project.project_status_update_reminder",
-		"erpnext.utilities.doctype.video.video.update_youtube_data",
 		"erpnext.accounts.doctype.bank_transaction_rule.bank_transaction_rule.scheduler_run_rule_evaluation",
 	],
 	"daily": [],
@@ -719,20 +698,7 @@ get_entries_for_bank_clearance_summary = "erpnext.accounts.report.bank_clearance
 
 get_entries_for_bank_reconciliation_statement = "erpnext.accounts.report.bank_reconciliation_statement.bank_reconciliation_statement.get_entries_for_bank_reconciliation_statement"
 
-regional_overrides = {
-	"France": {"erpnext.tests.test_regional.test_method": "erpnext.regional.france.utils.test_method"},
-	"United Arab Emirates": {
-		"erpnext.controllers.taxes_and_totals.update_itemised_tax_data": "erpnext.regional.united_arab_emirates.utils.update_itemised_tax_data",
-		"erpnext.accounts.doctype.purchase_invoice.purchase_invoice.make_regional_gl_entries": "erpnext.regional.united_arab_emirates.utils.make_regional_gl_entries",
-	},
-	"Saudi Arabia": {
-		"erpnext.controllers.taxes_and_totals.update_itemised_tax_data": "erpnext.regional.united_arab_emirates.utils.update_itemised_tax_data"
-	},
-	"Italy": {
-		"erpnext.controllers.taxes_and_totals.update_itemised_tax_data": "erpnext.regional.italy.utils.update_itemised_tax_data",
-		"erpnext.controllers.accounts_controller.validate_regional": "erpnext.regional.italy.utils.sales_invoice_validate",
-	},
-}
+regional_overrides = {}
 user_data_fields = [
 	{
 		"doctype": "Lead",

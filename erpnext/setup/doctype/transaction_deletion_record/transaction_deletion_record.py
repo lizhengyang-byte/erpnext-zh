@@ -1231,9 +1231,7 @@ def get_doctypes_to_be_ignored():
 		"Putaway Rule",
 		"Shareholder",
 		"Shipping Rule",
-		"South Africa VAT Settings",
 		"Tax Rule",
-		"UAE VAT Settings",
 		"Vehicle",
 	]
 

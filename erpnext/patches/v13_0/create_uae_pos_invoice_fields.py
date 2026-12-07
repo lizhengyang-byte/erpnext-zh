@@ -1,18 +1,7 @@
-# Copyright (c) 2019, Frappe and Contributors
-# License: GNU General Public License v3. See license.txt
-
-
 import frappe
 
-from erpnext.regional.united_arab_emirates.setup import make_custom_fields
+# 国产化改造：对应国家区域化实现已移除，本迁移置为空操作。
 
 
 def execute():
-	company = frappe.get_all("Company", filters={"country": ["in", ["Saudi Arabia", "United Arab Emirates"]]})
-	if not company:
-		return
-
-	frappe.reload_doc("accounts", "doctype", "pos_invoice")
-	frappe.reload_doc("accounts", "doctype", "pos_invoice_item")
-
-	make_custom_fields()
+	return

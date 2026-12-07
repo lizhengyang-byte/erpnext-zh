@@ -364,61 +364,6 @@
   },
   {
    "hidden": 0,
-   "is_query_report": 1,
-   "label": "UAE VAT 201",
-   "link_count": 0,
-   "link_to": "UAE VAT 201",
-   "link_type": "Report",
-   "onboard": 0,
-   "only_for": "United Arab Emirates",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "VAT Audit Report",
-   "link_count": 0,
-   "link_to": "VAT Audit Report",
-   "link_type": "Report",
-   "onboard": 0,
-   "only_for": "South Africa",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "South Africa VAT Settings",
-   "link_count": 0,
-   "link_to": "South Africa VAT Settings",
-   "link_type": "DocType",
-   "onboard": 0,
-   "only_for": "South Africa",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "IRS 1099",
-   "link_count": 0,
-   "link_to": "IRS 1099",
-   "link_type": "Report",
-   "onboard": 0,
-   "only_for": "United States",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 1,
-   "label": "Electronic Invoice Register",
-   "link_count": 0,
-   "link_to": "Electronic Invoice Register",
-   "link_type": "Report",
-   "onboard": 0,
-   "only_for": "Italy",
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
    "is_query_report": 0,
    "label": "Invoicing & Payments",
    "link_count": 6,

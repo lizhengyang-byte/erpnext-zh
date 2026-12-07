@@ -442,18 +442,6 @@
    "open_in_new_tab": 0,
    "show_arrow": 0,
    "type": "Link"
-  },
-  {
-   "child": 1,
-   "collapsible": 1,
-   "indent": 0,
-   "keep_closed": 0,
-   "label": "UAE VAT 201",
-   "link_to": "UAE VAT 201",
-   "link_type": "Report",
-   "open_in_new_tab": 0,
-   "show_arrow": 0,
-   "type": "Link"
   }
  ],
  "standard": 1,

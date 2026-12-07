@@ -44,6 +44,15 @@ ERPNext 是一套 100% 开源的 ERP 系统，用于支撑企业日常经营。
 **已移除（依赖境外服务、国内不可用）**
 
 - Plaid 银行账户聚合：删除 `erpnext/erpnext_integrations/doctype/plaid_settings` 整个 DocType；同步清理 `Bank` 上的 `plaid_access_token` 字段、前端「Refresh Plaid Link」入口、工作台入口、`hooks.py` 中每小时同步任务，并把两条历史迁移（v12_0、v16_0）置为空操作，避免旧站点升级报错。银行对账改用本仓库自带的银行流水导入（Excel/CSV/MT940）。
+- YouTube 视频子系统：删除 `Video`、`Video Settings` 两个 DocType、`YouTube Interactions` 报表、`hooks.py` 中的每小时同步任务，以及 `BOM`、`Item` 列表页跳 YouTube 的帮助视频入口；v13_0 迁移置空。
+- 非中国区域化实现：删除 `erpnext/regional/` 下的 Australia、Italy、South Africa、Turkey、United Arab Emirates、United States 六个包，以及依附于它们的 DocType 与报表（`Import Supplier Invoice`、`UAE VAT Settings`/`UAE VAT Account`、`South Africa VAT Settings`/`South Africa VAT Account`、`Electronic Invoice Register`、`IRS 1099`、`UAE VAT 201`、`VAT Audit Report`、`IRS 1099 Form` 打印格式）；`hooks.py` 中对应的 `doc_events`（Italy 销项/贷项发票与地址州代码、UAE 采购发票校验）与 `Company after_rename`、`regional_overrides` 全部清空；11 条相关历史迁移置为空操作。
+- 非中国地址模板：删除 Bosnia、Croatia、Denmark、Germany、Luxembourg、Sweden、Switzerland、Taiwan、United States 共 9 个模板，仅保留 `china.html`。
+
+**保留未动（附理由）**
+
+- 其他国家科目表 JSON：纯数据文件，保留不加载即无影响，删除会牵连所属目录测试。
+- `telephony`（Twilio/Exotel）、`edi`：删除会牵连 Call Log、Communication 与 hooks 事件，风险高于收益，暂留。
+- `Lower Deduction Certificate`：已与通用预提税逻辑（`Tax Withholding Entry` 字段与取数）深度耦合，单独删除需改通用代码，暂留（默认不启用）。
 
 **已新增（中国区域化，由 Frappe 区域化钩子自动接入，无需改核心代码）**
 
@@ -73,6 +82,7 @@ ERPNext 是一套 100% 开源的 ERP 系统，用于支撑企业日常经营。
 **验证与已知限制**
 
 - 已做静态校验：改动 Python 文件编译通过、改动 JSON 结构合法、全仓库无 Plaid 残留引用、科目表 122 个科目编码唯一且顶层 6 要素分组正确、`bank.js` 花括号配平。
+- 清理后复验：全仓 3155 个 Python 文件语法通过，1345 个 JSON 可解析，YouTube/境外区域化/上述 DocType 名称残留引用为 0。
 - 未在真实 `bench` 环境跑通安装（本机无 Frappe/MariaDB），因此 `create_custom_fields`、税费模板写入等运行时行为需在正式站点首次建账后核对一次。
 
 ### 启用方式
