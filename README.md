@@ -26,6 +26,8 @@
 	<a href="https://docs.frappe.io/erpnext/">Documentation</a>
 </div>
 
+> 简体中文说明：[README.zh-CN.md](README.zh-CN.md)
+
 ## ERPNext
 
 100% Open-Source ERP System to help you run your business.
