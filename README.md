@@ -26,7 +26,7 @@
 	<a href="https://docs.frappe.io/erpnext/">Documentation</a>
 </div>
 
-> 简体中文说明：[README.zh-CN.md](README.zh-CN.md)
+> 简体中文说明：[README.zh-CN.md](README.zh-CN.md) · 产品文档：[docs/zh](docs/zh/README.md)
 
 ## ERPNext
 
