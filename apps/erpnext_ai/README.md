@@ -17,9 +17,9 @@ erpnext_ai/
 ├── hooks.py
 ├── modules.txt / patches.txt
 ├── config/desktop.py
-├── erpnext_ai/doctype/     # 7 个 DocType + 1 个子表
+├── erpnext_ai/ai/doctype/  # 8 个 DocType + 1 个子表
 ├── erpnext_ai/core/        # llm_client / tool_registry / planner / memory / agent_loop
-├── erpnext_ai/tools/       # doc_crud / report / workflow / search / system
+├── erpnext_ai/tools/       # doc_crud / report / workflow / search / system / production / integration
 └── erpnext_ai/api/         # conversation / agent / task / log / config / memory / digital_human
 ```
 
@@ -35,6 +35,7 @@ erpnext_ai/
 | AI Tool Registry | 工具注册/白名单 |
 | AI Run Log | 运行日志 |
 | AI Tool Whitelist Item | 工具白名单子表 |
+| AI Integration Endpoint | 外部系统端点白名单（对接用） |
 
 ## 安装
 
@@ -88,12 +89,14 @@ curl -X POST http://<site>/api/method/erpnext_ai.api.agent.run \
 
 | 文档 | 内容 |
 | --- | --- |
-| [整体架构](../docs/01-architecture.md) | App 结构、DocType、上下文/记忆/规划、模型接入、集成策略 |
-| [接口契约](../docs/02-api-contract.md) | 前后端接口唯一标准 |
-| [API 文档](../docs/03-api.md) | 各端点真实签名/参数/返回 + 实现状态 |
-| [安装部署](../docs/04-deployment.md) | 前置要求、安装、前端构建、模型配置、FAQ |
-| [使用说明](../docs/05-usage.md) | 业务用户/管理员操作指南 |
-| [策划文案](../docs/06-marketing.md) | 项目定位与推广素材 |
+| [整体架构](docs/01-architecture.md) | App 结构、DocType、上下文/记忆/规划、模型接入、集成策略 |
+| [接口契约](docs/02-api-contract.md) | 前后端接口唯一标准 |
+| [API 文档](docs/03-api.md) | 各端点真实签名/参数/返回 + 实现状态 |
+| [安装部署](docs/04-deployment.md) | 前置要求、安装、前端构建、模型配置、FAQ |
+| [使用说明](docs/05-usage.md) | 业务用户/管理员操作指南 |
+| [策划文案](docs/06-marketing.md) | 项目定位与推广素材 |
+
+> 产品级文档见 [docs/zh/erpnext-ai/](../../docs/zh/erpnext-ai/)（产品介绍书、推进路线图）。
 
 ## 内置工具一览
 
@@ -102,7 +105,9 @@ curl -X POST http://<site>/api/method/erpnext_ai.api.agent.run \
 | `doc_crud` | 单据 get/list/create/update/delete/submit/cancel | 读 low / 写 high |
 | `report` | 报表运行、计数、只读 SQL | low |
 | `workflow` | 工作流动作、状态设置 | high |
-| `search` | 字段模糊搜索 | low |
-| `system` | 当前用户、DocType 列表、站点信息 | low |
+| `search` | 全局搜索、字段模糊搜索 | low |
+| `system` | 当前用户、DocType 列表/字段结构、模块清单、站点信息 | low |
+| `production_plan` | 生产计划、工单、工作中心产能、工序排程 | 读 low / 写 high |
+| `integration` | 外部端点白名单、HTTP 调用（HMAC 签名） | 读 low / 写 high |
 
 完整工具清单与参数见 `docs/03-api.md` 第 8 节。
