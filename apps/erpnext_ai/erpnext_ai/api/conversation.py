@@ -51,7 +51,7 @@ def list(status="active"):
         filters=filters,
         fields=["name", "title", "status", "updated_at"],
         order_by="modified desc",
-        limit_page_length=100,
+        limit=100,
     )
     return _envelope(
         {

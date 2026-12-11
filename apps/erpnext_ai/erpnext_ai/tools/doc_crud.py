@@ -68,7 +68,7 @@ def list(doctype, filters=None, fields=None, limit=20, order_by="modified desc",
         doctype,
         filters=filters,
         fields=fields,
-        limit_page_length=limit,
+        limit=limit,
         start=start,
         order_by=order_by,
     )

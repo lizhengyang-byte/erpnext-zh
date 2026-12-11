@@ -32,7 +32,7 @@ def list(conversation_id=None, task_id=None, limit=50):
         filters=filters,
         fields=["name", "step", "event", "payload", "latency_ms", "created_at"],
         order_by="creation asc",
-        limit_page_length=int(limit),
+        limit=int(limit),
     )
     return _envelope(
         {

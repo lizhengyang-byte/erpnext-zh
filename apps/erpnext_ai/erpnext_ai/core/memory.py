@@ -35,7 +35,7 @@ def retrieve_memory(agent_profile, user=None, query=None, limit=5):
         filters=filters,
         fields=["name", "kind", "content", "importance", "created_at"],
         order_by="importance desc, creation desc",
-        limit_page_length=limit * 3,
+        limit=limit * 3,
     )
     if query:
         q = query.lower()
@@ -63,7 +63,7 @@ def list_memory(conversation_id=None, limit=20):
         filters=filters,
         fields=["name", "kind", "content", "importance", "created_at"],
         order_by="creation desc",
-        limit_page_length=limit,
+        limit=limit,
     )
 
 

@@ -34,7 +34,7 @@ def list_endpoints():
         "AI Integration Endpoint",
         filters={"enabled": 1},
         fields=["name", "url", "description"],
-        limit_page_length=100,
+        limit=100,
     )
 
 

@@ -92,14 +92,14 @@ class AgentRunner:
         """加载会话历史（最近 N 条，按时间正序），转成 OpenAI 消息格式。
 
         注意：先按 creation desc 取最近 N 条，再反转成正序，
-        避免 limit_page_length 截取到「最早」的 N 条导致历史失真。
+        避免 limit 截取到「最早」的 N 条导致历史失真。
         """
         msgs = frappe.get_all(
             "AI Message",
             filters={"conversation": self.conversation_id},
             fields=["role", "content", "tool_calls", "tool_call_id", "name"],
             order_by="creation desc",
-            limit_page_length=limit,
+            limit=limit,
         )
         msgs = list(reversed(msgs))
         out = []

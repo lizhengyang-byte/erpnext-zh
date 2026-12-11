@@ -16,7 +16,7 @@ def _searchable_doctypes():
         "DocType",
         filters={"issingle": 0, "istable": 0},
         fields=["name", "title_field", "search_fields"],
-        limit_page_length=100000,
+        limit=100000,
     )
     scored = []
     for d in all_dt:
@@ -61,7 +61,7 @@ def global_search(term, doctype=None, limit=10):
                 dt,
                 or_filters=or_filters,
                 fields=fields,
-                limit_page_length=5,
+                limit=5,
                 order_by="modified desc",
             )
         except Exception:  # noqa: BLE001
@@ -88,7 +88,7 @@ def search_doc(doctype, field, value, limit=10):
         doctype,
         filters={field: ["like", f"%{value}%"]},
         fields=["name"],
-        limit_page_length=limit,
+        limit=limit,
     )
 
 

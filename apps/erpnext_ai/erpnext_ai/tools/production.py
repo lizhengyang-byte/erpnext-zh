@@ -39,7 +39,7 @@ def list_production_plans(limit=20, status=None):
             "name", "status", "posting_date", "company",
             "total_planned_qty", "total_produced_qty",
         ],
-        limit_page_length=min(int(limit or 20), 100),
+        limit=min(int(limit or 20), 100),
         order_by="modified desc",
     )
 
@@ -90,7 +90,7 @@ def list_work_orders(status=None, limit=20, item=None, due_before=None, docstatu
             "planned_start_date", "planned_end_date",
             "expected_delivery_date", "company",
         ],
-        limit_page_length=min(int(limit or 20), 200),
+        limit=min(int(limit or 20), 200),
         order_by="expected_delivery_date asc",
     )
 
@@ -130,7 +130,7 @@ def workstation_capacity():
             "name", "status", "production_capacity",
             "total_working_hours", "workstation_type",
         ],
-        limit_page_length=500,
+        limit=500,
     )
 
 

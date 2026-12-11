@@ -26,7 +26,7 @@ def list_doctypes(module=None, limit=50):
         "DocType",
         filters=filters,
         fields=["name", "module"],
-        limit_page_length=limit,
+        limit=limit,
         order_by="name asc",
     )
 
@@ -74,7 +74,7 @@ def list_modules():
     rows = frappe.get_all(
         "DocType",
         fields=["module"],
-        limit_page_length=100000,
+        limit=100000,
     )
     counts = Counter(r["module"] for r in rows if r.get("module"))
     return [
