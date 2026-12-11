@@ -45,8 +45,31 @@ bench get-app erpnext_ai <repo-url>
 bench --site <site> install-app erpnext_ai
 ```
 
-安装后到 `AI Agent Profile` 新建配置（填 base_url / api_key / model），
-即可通过 API 调用。
+安装后，若站点是 `bench new-site --install-app erpnext` 建的「裸站」（无 Company/财年/科目表），
+需要补跑建站 + 创建演示账号（幂等，可重复执行）：
+
+```bash
+# 一键完成 ERPNext 建站（Setup Wizard + 建站标记 + 公司默认仓库）
+bench --site <site> execute erpnext_ai.setup.complete_setup
+
+# 创建拥有全部权限的演示账号（默认 demo@example.com / Demo@1234）
+bench --site <site> execute erpnext_ai.setup.create_demo_user
+
+# （可选）准备演示数据：创建 default 智能体配置 + 把 28 个工具同步进注册表
+bench --site <site> execute erpnext_ai.setup.seed_demo_data
+```
+
+然后到 `AI Agent Profile` 新建配置（填 base_url / api_key / model），即可通过 API 调用。
+
+## 演示账号（客户演示用）
+
+| 项 | 值 |
+|---|---|
+| 登录账号 | `demo@example.com` |
+| 登录密码 | `Demo@1234` |
+| 角色 | `System Manager`（全部权限） |
+
+> 由 `bench execute erpnext_ai.setup.create_demo_user` 创建；如需更换账号/密码，直接改命令参数即可。
 
 ## API 示例
 
@@ -69,8 +92,12 @@ curl -X POST http://<site>/api/method/erpnext_ai.api.agent.run \
 响应信封：
 
 ```json
-{ "ok": true, "data": { "message_id": "...", "reply": "...", "tasks": [], "tool_calls": [] }, "error": null }
+{ "message": { "ok": true, "data": { "message_id": "...", "reply": "...", "tasks": [], "tool_calls": [] }, "error": null } }
 ```
+
+> ⚠️ 注意：`erpnext_ai.api.*` 统一返回 `{ok, data, error}`，但 Frappe 的 `/api/method/*` 会再包一层
+> `{"message": ...}`。客户端取值用 `body.message.ok` / `body.message.data` / `body.message.error`，
+> 而不是 `body.ok`（见测试报告 P7）。
 
 ## 安全
 
@@ -83,7 +110,8 @@ curl -X POST http://<site>/api/method/erpnext_ai.api.agent.run \
 
 - SSE 流式（`agent.run_stream`）当前返回非流式占位，后续阶段接入；
 - 数字人配置返回默认占位，后续阶段接入；
-- 记忆检索当前用文本匹配 + importance 排序，`embedding` 字段预留向量化能力。
+- 记忆检索当前用文本匹配 + importance 排序，`embedding` 字段预留向量化能力；
+- **生产排产前置**（测试报告 P8）：让智能体跑通「生产计划 → 工单 → 排程」，主数据需满足——BOM 已提交且开启 `with_operations`、BOM 物料/原材料指定 `source_warehouse`（或物料「Item Default」默认仓库）、公司已设 `default_wip_warehouse` 等默认仓库。`erpnext_ai.setup.complete_setup` 已自动补齐公司默认仓库。
 
 ## 文档导航
 
@@ -108,6 +136,6 @@ curl -X POST http://<site>/api/method/erpnext_ai.api.agent.run \
 | `search` | 全局搜索、字段模糊搜索 | low |
 | `system` | 当前用户、DocType 列表/字段结构、模块清单、站点信息 | low |
 | `production_plan` | 生产计划、工单、工作中心产能、工序排程 | 读 low / 写 high |
-| `integration` | 外部端点白名单、HTTP 调用（HMAC 签名） | 读 low / 写 high |
+| `integration` | 外部端点白名单、HTTP 调用（HMAC 签名 / Bearer Token / 自定义头） | 读 low / 写 high |
 
 完整工具清单与参数见 `docs/03-api.md` 第 8 节。

@@ -38,13 +38,16 @@ def list_endpoints():
     )
 
 
-def http_call(endpoint, method="GET", path="", json_body=None):
+def http_call(endpoint, method="GET", path="", json_body=None, headers=None):
     """调用一个白名单端点，返回状态码与响应体。
 
     - method 限 GET / POST / PUT；
     - path 拼接到端点 Base URL 之后；
     - json_body 作为 JSON 请求体（GET 忽略）；
-    - 若端点配置了签名密钥，附加 HMAC-SHA256 签名头 X-Signature。
+    - headers 可选，额外请求头（如 {"Authorization": "Bearer ..."}），会与默认头合并；
+    - 若端点配置了签名密钥，按 auth_type 附加认证：
+        * hmac（默认）：HMAC-SHA256 签名头 X-Signature；
+        * bearer：Authorization: Bearer <token>。
     """
     doc = _get_endpoint(endpoint)
     if doc is None:
@@ -62,18 +65,26 @@ def http_call(endpoint, method="GET", path="", json_body=None):
     if json_body is not None:
         body_bytes = json.dumps(json_body, ensure_ascii=False).encode("utf-8")
 
-    headers = {"Content-Type": "application/json"}
+    # 合并默认头 + 自定义头（自定义头优先，便于覆盖 Content-Type / 加 Authorization）
+    req_headers = {"Content-Type": "application/json"}
+    if headers:
+        req_headers.update({str(k): str(v) for k, v in headers.items()})
+
     token = doc.get_password("auth_token")
+    auth_type = (doc.get("auth_type") or "hmac").lower()
     if token:
-        msg = f"{method}\n{path}\n{body_bytes.decode('utf-8')}".encode("utf-8")
-        sig = hmac.new(token.encode("utf-8"), msg, hashlib.sha256).hexdigest()
-        headers["X-Signature"] = sig
+        if auth_type == "bearer":
+            req_headers["Authorization"] = f"Bearer {token}"
+        else:  # hmac（默认）
+            msg = f"{method}\n{path}\n{body_bytes.decode('utf-8')}".encode("utf-8")
+            sig = hmac.new(token.encode("utf-8"), msg, hashlib.sha256).hexdigest()
+            req_headers["X-Signature"] = sig
 
     try:
         resp = requests.request(
             method,
             url,
-            headers=headers,
+            headers=req_headers,
             data=body_bytes if json_body is not None else None,
             timeout=HTTP_TIMEOUT,
         )
@@ -105,7 +116,7 @@ TOOLS = [
     {
         "name": "integration.http_call",
         "label": "调用外部系统",
-        "description": "调用一个白名单外部端点（GET/POST/PUT），可选 HMAC 签名",
+        "description": "调用一个白名单外部端点（GET/POST/PUT），可选 HMAC 签名或 Bearer Token，支持自定义请求头",
         "risk_level": "high",
         "schema": {
             "type": "object",
@@ -114,6 +125,7 @@ TOOLS = [
                 "method": {"type": "string", "enum": ["GET", "POST", "PUT"]},
                 "path": {"type": "string", "description": "相对路径，如 /orders"},
                 "json_body": {"type": "object", "description": "JSON 请求体"},
+                "headers": {"type": "object", "description": "额外请求头，如 {\"Authorization\": \"Bearer x\"}"},
             },
             "required": ["endpoint"],
         },

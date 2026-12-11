@@ -11,6 +11,7 @@
   "description",
   "column_break_1",
   "enabled",
+  "auth_type",
   "auth_token"
  ],
  "fields": [
@@ -44,10 +45,18 @@
    "default": "1"
   },
   {
+   "fieldname": "auth_type",
+   "fieldtype": "Select",
+   "label": "认证方式",
+   "options": "HMAC\nBearer",
+   "default": "HMAC",
+   "description": "HMAC：用签名密钥生成 X-Signature 头；Bearer：作为 Authorization: Bearer <token>"
+  },
+  {
    "fieldname": "auth_token",
    "fieldtype": "Password",
    "label": "签名密钥",
-   "description": "可选，用于 HMAC-SHA256 签名请求头 X-Signature"
+   "description": "HMAC 签名密钥或 Bearer Token，用于请求认证"
   }
  ],
  "index_web_pages_for_search": 1,

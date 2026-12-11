@@ -64,16 +64,18 @@ def get_production_plan(name):
                 "pending_qty": r.get("pending_qty"),
                 "warehouse": r.get("warehouse"),
                 "planned_start_date": str(r.get("planned_start_date") or ""),
-                "planned_end_date": str(r.get("planned_end_date") or ""),
             }
             for r in (doc.get("po_items") or [])
         ],
     }
 
 
-def list_work_orders(status="Not Started", limit=20, item=None, due_before=None):
-    """列出工单。默认取已提交且「未开始」的工单，按交期升序。"""
-    filters = {"docstatus": 1}
+def list_work_orders(status=None, limit=20, item=None, due_before=None, docstatus=1):
+    """列出工单。默认取已提交（docstatus=1），按交期升序。
+
+    - docstatus=1（默认）已提交；docstatus=0 草稿（`make_work_order` 刚生成的工单是草稿）。
+    """
+    filters = {"docstatus": docstatus}
     if status:
         filters["status"] = status
     if item:
@@ -84,7 +86,7 @@ def list_work_orders(status="Not Started", limit=20, item=None, due_before=None)
         "Work Order",
         filters=filters,
         fields=[
-            "name", "production_item", "qty", "status", "bom_no",
+            "name", "production_item", "qty", "status", "docstatus", "bom_no",
             "planned_start_date", "planned_end_date",
             "expected_delivery_date", "company",
         ],
@@ -139,8 +141,23 @@ def make_work_order(production_plan):
     """从生产计划生成工单（高危：会新建 Work Order）。"""
     doc = frappe.get_doc("Production Plan", production_plan)
     doc.check_permission("write")
-    result = doc.make_work_order()
-    return {"production_plan": production_plan, "result": result}
+    doc.make_work_order()
+    # ERPNext 的 make_work_order() 不返回工单名（只用 msgprint 提示），
+    # 这里按 production_plan 反查，让智能体能拿到（含草稿）工单列表，
+    # 避免「生成了却看不到」的断链（见测试报告 P3）。
+    # 注：Production Plan Item 无 planned_end_date 字段，交期（expected_delivery_date）
+    # 需由智能体/用户在工单上单独维护（见测试报告 P5 的排程锚点说明）。
+    work_orders = frappe.get_all(
+        "Work Order",
+        filters={"production_plan": production_plan},
+        fields=["name", "production_item", "qty", "status", "docstatus"],
+        order_by="creation desc",
+    )
+    return {
+        "production_plan": production_plan,
+        "work_orders": work_orders,
+        "work_order_count": len(work_orders),
+    }
 
 
 def schedule(work_orders, start_date=None, mode="backward"):
@@ -195,6 +212,10 @@ def schedule(work_orders, start_date=None, mode="backward"):
 
         due = wo.expected_delivery_date or wo.planned_end_date
         due_dt = frappe.utils.get_datetime(due) if due else base + timedelta(days=7)
+        # 交期字段通常是纯日期（Date），get_datetime 会解析成当天 00:00:00；
+        # 倒排语义下「当天交付」应锚定当日结束 23:59:59，否则整体偏早一天（见测试报告 P5）。
+        if due_dt.hour == 0 and due_dt.minute == 0 and due_dt.second == 0 and due_dt.microsecond == 0:
+            due_dt = due_dt.replace(hour=23, minute=59, second=59, microsecond=0)
 
         # 计算每道工序的时长（分钟，按工作站并行能力折算）
         dur_list = []
@@ -314,15 +335,16 @@ TOOLS = [
     {
         "name": "production_plan.list_work_orders",
         "label": "工单列表",
-        "description": "列出工单（Work Order），默认取已提交未开始的，按交期升序",
+        "description": "列出工单（Work Order），默认取已提交（docstatus=1），按交期升序；docstatus=0 可查草稿",
         "risk_level": "low",
         "schema": {
             "type": "object",
             "properties": {
-                "status": {"type": "string", "description": "默认 Not Started"},
+                "status": {"type": "string", "description": "工单状态，如 Not Started / In Process / Completed；不传返回全部状态"},
                 "limit": {"type": "integer"},
                 "item": {"type": "string", "description": "按物料过滤"},
                 "due_before": {"type": "string", "description": "交期早于该日期（YYYY-MM-DD）"},
+                "docstatus": {"type": "integer", "description": "0=草稿（make_work_order 刚生成），1=已提交（默认 1）"},
             },
         },
         "execute": list_work_orders,
