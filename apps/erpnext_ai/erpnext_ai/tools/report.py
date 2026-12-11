@@ -7,8 +7,12 @@
 import frappe
 
 
+# 报表结果最大返回行数，防止超大报表撑爆上下文
+REPORT_MAX_ROWS = 500
+
+
 def run_report(report_name, filters=None):
-    """运行一个报表，返回 columns 与 result。"""
+    """运行一个报表，返回 columns 与 result（行数截断保护）。"""
     filters = filters or {}
     data = frappe.call(
         "frappe.desk.query_report.run",
@@ -16,7 +20,14 @@ def run_report(report_name, filters=None):
         filters=filters,
         ignore_prepared_report=False,
     )
-    return {"columns": data.get("columns"), "result": data.get("result")}
+    result = data.get("result") or []
+    truncated = len(result) > REPORT_MAX_ROWS
+    return {
+        "columns": data.get("columns") or [],
+        "result": result[:REPORT_MAX_ROWS],
+        "count": len(result[:REPORT_MAX_ROWS]),
+        "truncated": truncated,
+    }
 
 
 def count(doctype, filters=None):

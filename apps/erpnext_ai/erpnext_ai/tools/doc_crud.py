@@ -47,24 +47,29 @@ def _doc_to_dict(doc):
     return dict(doc)
 
 
-def get(doctype, name):
-    """读取单个单据。"""
+def get(doctype, name, fields=None):
+    """读取单个单据。fields 可选：只返回指定字段（含子表字段名）。"""
     _guard_doctype(doctype)
     doc = frappe.get_doc(doctype, name)
-    return _doc_to_dict(doc)
+    data = _doc_to_dict(doc)
+    if fields:
+        data = {k: v for k, v in data.items() if k in fields}
+    return data
 
 
-def list(doctype, filters=None, fields=None, limit=20, order_by="modified desc"):
-    """查询单据列表。"""
+def list(doctype, filters=None, fields=None, limit=20, order_by="modified desc", start=0):
+    """查询单据列表。start 为分页偏移。"""
     _guard_doctype(doctype)
     filters = filters or {}
     fields = fields or ["name"]
     limit = min(int(limit), 500)
+    start = max(int(start or 0), 0)
     return frappe.get_all(
         doctype,
         filters=filters,
         fields=fields,
         limit_page_length=limit,
+        start=start,
         order_by=order_by,
     )
 
@@ -116,13 +121,14 @@ TOOLS = [
     {
         "name": "doc_crud.get",
         "label": "读取单据",
-        "description": "读取单个 DocType 单据的完整字段，参数 doctype 与 name",
+        "description": "读取单个 DocType 单据的完整字段，可选 fields 只取指定字段",
         "risk_level": "low",
         "schema": {
             "type": "object",
             "properties": {
                 "doctype": {"type": "string", "description": "DocType 名，如 Sales Order"},
                 "name": {"type": "string", "description": "单据名/主键"},
+                "fields": {"type": "array", "items": {"type": "string"}, "description": "可选，只返回这些字段"},
             },
             "required": ["doctype", "name"],
         },
@@ -131,7 +137,7 @@ TOOLS = [
     {
         "name": "doc_crud.list",
         "label": "查询单据列表",
-        "description": "按条件查询 DocType 单据列表，支持 filters/fields/limit/order_by",
+        "description": "按条件查询 DocType 单据列表，支持 filters/fields/limit/order_by/start",
         "risk_level": "low",
         "schema": {
             "type": "object",
@@ -141,6 +147,7 @@ TOOLS = [
                 "fields": {"type": "array", "items": {"type": "string"}},
                 "limit": {"type": "integer"},
                 "order_by": {"type": "string"},
+                "start": {"type": "integer", "description": "分页偏移"},
             },
             "required": ["doctype"],
         },

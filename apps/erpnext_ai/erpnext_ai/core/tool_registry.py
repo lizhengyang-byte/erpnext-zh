@@ -28,6 +28,8 @@ _BUILTIN_MODULES = {
     "workflow": "erpnext_ai.tools.workflow",
     "search": "erpnext_ai.tools.search",
     "system": "erpnext_ai.tools.system",
+    "production": "erpnext_ai.tools.production",
+    "integration": "erpnext_ai.tools.integration",
 }
 
 
