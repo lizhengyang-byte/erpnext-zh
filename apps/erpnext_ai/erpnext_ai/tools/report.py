@@ -78,7 +78,14 @@ def sql_query(query, params=None):
         q = f"{q} LIMIT {SQL_MAX_ROWS}"
 
     try:
-        rows = frappe.db.sql(q, params, as_dict=True)
+        # 仅当存在占位符时才传 params：MySQLdb 会把空列表也当作「有参数」，
+        # 从而对查询里的字面量 `%`（如 LIKE 'Ad%'）做格式化，报
+        # 「not enough arguments for format string」。无参数时直接执行。
+        rows = (
+            frappe.db.sql(q, params, as_dict=True)
+            if params
+            else frappe.db.sql(q, as_dict=True)
+        )
     except Exception as e:  # noqa: BLE001
         return {"error": f"SQL 执行失败: {e}"}
 
