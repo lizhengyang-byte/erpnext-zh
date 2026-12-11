@@ -59,7 +59,13 @@ class AgentRunner:
 
     def _save_message(self, role, content, tool_calls=None, tool_call_id=None,
                       tokens_in=0, tokens_out=0):
-        """写一条 ai_message。"""
+        """写一条 ai_message。
+
+        tool_calls 字段是 JSON（存字符串），而 LLM 回的是 list[dict]，这里先
+        序列化成 JSON 字符串再落库，否则 Frappe 校验报「cannot be a list」。
+        """
+        if tool_calls is not None and not isinstance(tool_calls, str):
+            tool_calls = json.dumps(tool_calls, ensure_ascii=False, default=str)
         doc = frappe.get_doc(
             {
                 "doctype": "AI Message",

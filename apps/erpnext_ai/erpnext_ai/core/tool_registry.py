@@ -33,6 +33,16 @@ _BUILTIN_MODULES = {
 }
 
 
+def _sanitize_fn_name(name):
+    """把工具名转成 OpenAI function name 合法字符。
+
+    内置工具名形如 `doc_crud.get`（含点号），但 OpenAI/部分 provider（如火山方舟
+    Coding Plan）的 function.name 只允许 [A-Za-z0-9_-]，点号会被拒。这里把点换成
+    下划线，对外暴露 `doc_crud_get`，执行时再反向映射回原始名。
+    """
+    return name.replace(".", "_")
+
+
 def _registry_row(tool_name):
     """从 ai_tool_registry 读取某工具的注册信息（可能不存在）。"""
     name = frappe.db.exists("AI Tool Registry", tool_name)
@@ -67,7 +77,7 @@ def get_tool_schemas(whitelist=None):
             {
                 "type": "function",
                 "function": {
-                    "name": tool["name"],
+                    "name": _sanitize_fn_name(tool["name"]),
                     "description": tool.get("description", ""),
                     "parameters": tool.get("schema", {"type": "object", "properties": {}}),
                 },
@@ -77,9 +87,9 @@ def get_tool_schemas(whitelist=None):
 
 
 def resolve_tool(tool_name):
-    """按名称定位内置工具定义。"""
+    """按名称定位内置工具定义（兼容原始点号名与清洗后的下划线名）。"""
     for tool in all_tools():
-        if tool["name"] == tool_name:
+        if tool["name"] == tool_name or _sanitize_fn_name(tool["name"]) == tool_name:
             return tool
     return None
 
@@ -94,28 +104,31 @@ def execute_tool(tool_name, args, whitelist=None, auto_approve=False):
     if tool is None:
         raise ToolNotAllowed(f"未知工具: {tool_name}")
 
+    # 统一用规范化工具名做白名单 / 注册表校验（LLM 可能回传清洗后的下划线名）
+    canonical = tool["name"]
+
     # 白名单校验
-    if whitelist is not None and tool_name not in whitelist:
-        raise ToolNotAllowed(f"工具不在白名单: {tool_name}")
+    if whitelist is not None and canonical not in whitelist:
+        raise ToolNotAllowed(f"工具不在白名单: {canonical}")
 
     # 注册表校验（可配置 enabled / requires_approval / risk）
-    reg = _registry_row(tool_name)
+    reg = _registry_row(canonical)
     if reg is not None:
         if not reg.enabled:
-            raise ToolNotAllowed(f"工具已禁用: {tool_name}")
+            raise ToolNotAllowed(f"工具已禁用: {canonical}")
         if reg.requires_approval and not auto_approve:
-            raise ApprovalRequired(f"工具需要人工审批: {tool_name}")
+            raise ApprovalRequired(f"工具需要人工审批: {canonical}")
         risk = reg.risk_level or "low"
     else:
         risk = tool.get("risk_level", "low")
 
     # 高危（未注册时按工具定义）需要审批
     if risk == "high" and not auto_approve:
-        raise ApprovalRequired(f"高危工具需要人工审批: {tool_name}")
+        raise ApprovalRequired(f"高危工具需要人工审批: {canonical}")
 
     func = tool.get("execute")
     if func is None:
-        raise ToolNotAllowed(f"工具无执行体: {tool_name}")
+        raise ToolNotAllowed(f"工具无执行体: {canonical}")
 
     args = args or {}
     return func(**args)

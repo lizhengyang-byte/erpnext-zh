@@ -106,6 +106,10 @@ class LLMClient:
 
     def _chat_stream(self, payload, on_token):
         """流式（SSE），边收边回调 on_token。"""
+        # 必须在请求体里显式声明 stream=true，否则 provider 返回非流式 JSON，
+        # iter_lines 读不到 "data:" 行导致内容为空（真机测试暴露）。
+        payload = dict(payload)
+        payload["stream"] = True
         resp = requests.post(
             self.endpoint,
             headers=self._headers(),
@@ -118,7 +122,10 @@ class LLMClient:
 
         content_parts = []
         tool_calls = {}
-        for line in resp.iter_lines(decode_unicode=True):
+        # 用 decode_unicode=False 拿原始字节，再手动按 UTF-8 解码，避免 requests
+        # 对 text/event-stream（无 charset）误判为 Latin-1 导致中文乱码。
+        for raw in resp.iter_lines(decode_unicode=False):
+            line = raw.decode("utf-8") if raw else ""
             if not line or not line.startswith("data:"):
                 continue
             chunk = line[len("data:"):].strip()
