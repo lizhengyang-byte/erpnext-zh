@@ -44,13 +44,13 @@
   {
    "fieldname": "base_url",
    "fieldtype": "Data",
-   "label": "Base URL",
+   "label": "接口地址",
    "description": "OpenAI 兼容 endpoint，如 https://api.deepseek.com/v1"
   },
   {
    "fieldname": "api_key",
    "fieldtype": "Password",
-   "label": "API Key",
+   "label": "API 密钥",
    "description": "加密存储，不落明文"
   },
   {

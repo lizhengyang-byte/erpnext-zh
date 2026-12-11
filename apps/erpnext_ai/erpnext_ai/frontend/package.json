@@ -2,14 +2,13 @@
   "name": "erpnext-ai-frontend",
   "version": "0.1.0",
   "private": true,
-  "description": "erpnext-ai 智能体面板与数字人前端（frappe-ui / Vue 3）",
+  "description": "erpnext-ai 智能体面板与数字人前端（Vue 3）",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "frappe-ui": "^0.1.0",
     "vue": "^3.4.0",
     "vue-router": "^4.3.0",
     "pinia": "^2.1.0"

@@ -45,3 +45,15 @@ def tools():
         for t in tool_registry.all_tools()
     ]
     return _envelope({"tools": result})
+
+
+@frappe.whitelist()
+def csrf():
+    """返回当前会话的 CSRF token。
+
+    独立部署的前端（如静态页面 / iframe 内嵌）走 fetch 调用白名单方法时，
+    需要携带 X-Frappe-CSRF-Token 头。此 GET 接口无需 CSRF 即可获取。
+    """
+    from frappe.sessions import get_csrf_token
+
+    return _envelope({"csrf_token": get_csrf_token()})

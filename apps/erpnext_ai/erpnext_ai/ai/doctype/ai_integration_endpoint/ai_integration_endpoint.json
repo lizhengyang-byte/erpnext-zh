@@ -25,7 +25,7 @@
   {
    "fieldname": "url",
    "fieldtype": "Data",
-   "label": "Base URL",
+   "label": "接口地址",
    "description": "外部系统基础地址，如 https://mes.example.com/api",
    "reqd": 1
   },

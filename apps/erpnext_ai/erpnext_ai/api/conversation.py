@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """会话 API（conversation）。
 
-对应契约 §1：create / list / history。
+对应契约 §1：create / list / history，另提供归档、重命名、删除等会话管理能力。
 """
 
 import frappe
@@ -38,14 +38,20 @@ def create(agent_profile="default", title=None):
 
 
 @frappe.whitelist()
-def list():
-    """列出当前用户的会话。"""
+def list(status="active"):
+    """列出当前用户的会话。
+
+    status: active（默认，活跃）/ archived（已归档）/ all（全部）。
+    """
+    filters = {"user": frappe.session.user}
+    if status and status != "all":
+        filters["status"] = status
     convs = frappe.get_all(
         "AI Conversation",
-        filters={"user": frappe.session.user, "status": "active"},
-        fields=["name", "title", "updated_at"],
+        filters=filters,
+        fields=["name", "title", "status", "updated_at"],
         order_by="modified desc",
-        limit_page_length=50,
+        limit_page_length=100,
     )
     return _envelope(
         {
@@ -53,6 +59,7 @@ def list():
                 {
                     "conversation_id": c["name"],
                     "title": c["title"],
+                    "status": c["status"],
                     "updated_at": c["updated_at"],
                 }
                 for c in convs
@@ -87,3 +94,52 @@ def history(conversation_id=None):
             ]
         }
     )
+
+
+def _get_owned(conversation_id):
+    """返回当前用户拥有的会话文档；无权或不存在时返回 None。"""
+    return get_owned_conversation(conversation_id)
+
+
+@frappe.whitelist()
+def archive(conversation_id=None):
+    """归档会话（status -> archived）。"""
+    conv = _get_owned(conversation_id)
+    if conv is None:
+        return _envelope(error={"code": "CONV_NOT_FOUND", "message": "会话不存在"})
+    frappe.db.set_value("AI Conversation", conversation_id, "status", "archived")
+    return _envelope({"conversation_id": conversation_id, "status": "archived"})
+
+
+@frappe.whitelist()
+def unarchive(conversation_id=None):
+    """取消归档（status -> active）。"""
+    conv = _get_owned(conversation_id)
+    if conv is None:
+        return _envelope(error={"code": "CONV_NOT_FOUND", "message": "会话不存在"})
+    frappe.db.set_value("AI Conversation", conversation_id, "status", "active")
+    return _envelope({"conversation_id": conversation_id, "status": "active"})
+
+
+@frappe.whitelist()
+def rename(conversation_id=None, title=None):
+    """重命名会话标题。"""
+    conv = _get_owned(conversation_id)
+    if conv is None:
+        return _envelope(error={"code": "CONV_NOT_FOUND", "message": "会话不存在"})
+    if not title:
+        return _envelope(error={"code": "INVALID", "message": "title 不能为空"})
+    frappe.db.set_value("AI Conversation", conversation_id, "title", title)
+    return _envelope({"conversation_id": conversation_id, "title": title})
+
+
+@frappe.whitelist()
+def delete(conversation_id=None):
+    """删除会话（及其消息，仅限拥有者或 System Manager）。"""
+    conv = _get_owned(conversation_id)
+    if conv is None:
+        return _envelope(error={"code": "CONV_NOT_FOUND", "message": "会话不存在"})
+    # 删除关联消息
+    frappe.db.delete("AI Message", {"conversation": conversation_id})
+    frappe.delete_doc("AI Conversation", conversation_id, ignore_permissions=True)
+    return _envelope({"deleted": conversation_id})

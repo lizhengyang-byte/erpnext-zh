@@ -28,15 +28,18 @@ has_permission = {
 override_whitelisted_methods = {}
 
 # ---------------------------------------------------------------------------
-# 前端资源（Vue 面板构建产物）
-# 由 frontend/ 下 `pnpm build` 产出到 erpnext_ai/public/erpnext_ai/ 后，
-# 通过 app_include_js/css 挂载到 Desk。dev 模式走 Vite proxy，不依赖此产物。
+# Desk 页面（自定义页面 / 前端入口）
+# 前端是独立 Vue SPA，构建产物在 public/erpnext_ai/；通过一个自定义 Desk 页面
+# 「AI 智能体」（路由 /app/ai-agent）以 iframe 内嵌，实现侧边栏原生访问。
+# page_js 把页面脚本注册到该页面（见 ai/page/ai_agent/ai_agent.js）。
 # ---------------------------------------------------------------------------
-app_include_js = [
-    "/assets/erpnext_ai/erpnext_ai/js/index.js",
-]
-app_include_css = [
-    "/assets/erpnext_ai/erpnext_ai/assets/index.css",
+page_js = {
+    "ai-agent": "ai/page/ai_agent/ai_agent.js",
+}
+
+# 随 migrate 同步的 fixture（自定义 Desk 页面定义）
+fixtures = [
+    "ai/page/ai_agent/ai_agent.json",
 ]
 
 # ---------------------------------------------------------------------------

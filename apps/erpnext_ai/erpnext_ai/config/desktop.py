@@ -7,7 +7,7 @@ def get_data():
     """返回 Desk 桌面配置，注册 erpnext-ai 入口。"""
     return [
         {
-            "module_name": "Erpnext AI",
+            "module_name": "AI 智能体",
             "category": "Modules",
             "label": _("AI 智能体"),
             "color": "blue",

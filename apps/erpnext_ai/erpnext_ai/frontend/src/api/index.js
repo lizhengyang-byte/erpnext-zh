@@ -23,11 +23,41 @@ function hasFrappe() {
   return typeof window !== "undefined" && window.frappe && typeof window.frappe.call === "function";
 }
 
-// 用 fetch 走 REST（带会话 Cookie，同源无需显式处理 sid）
+// 读取 CSRF token：优先 frappe 全局对象，其次父窗口（iframe 内嵌 Desk），
+// 最后回退到后端 GET 接口（config.csrf），并缓存。
+let _csrfToken = null;
+async function getCsrfToken() {
+  if (_csrfToken) return _csrfToken;
+  if (typeof window !== "undefined") {
+    if (window.frappe && window.frappe.csrf_token) {
+      _csrfToken = window.frappe.csrf_token;
+      return _csrfToken;
+    }
+    if (window.parent && window.parent !== window && window.parent.frappe && window.parent.frappe.csrf_token) {
+      _csrfToken = window.parent.frappe.csrf_token;
+      return _csrfToken;
+    }
+  }
+  try {
+    const res = await fetch("/api/method/erpnext_ai.api.config.csrf", { credentials: "same-origin" });
+    const payload = await res.json();
+    _csrfToken = payload.message?.csrf_token || payload.message?.data?.csrf_token || null;
+  } catch (e) {
+    _csrfToken = null;
+  }
+  return _csrfToken;
+}
+
+// 用 fetch 走 REST（带会话 Cookie 与 CSRF 头，同源无需显式处理 sid）
 async function fetchJSON(method, url, body) {
+  const headers = { "Content-Type": "application/json", Accept: "application/json" };
+  if (method !== "GET") {
+    const token = await getCsrfToken();
+    if (token) headers["X-Frappe-CSRF-Token"] = token;
+  }
   const res = await fetch(url, {
     method,
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    headers,
     credentials: "same-origin",
     body: body ? JSON.stringify(body) : undefined,
   });
@@ -57,8 +87,12 @@ export async function apiCall(method, args = {}) {
 // 便捷方法：直接对应契约各端点
 export const conversation = {
   create: (agent_profile = "default", title) => apiCall("conversation.create", { agent_profile, title }),
-  list: () => apiCall("conversation.list"),
+  list: (status = "active") => apiCall("conversation.list", { status }),
   history: (conversation_id) => apiCall("conversation.history", { conversation_id }),
+  archive: (conversation_id) => apiCall("conversation.archive", { conversation_id }),
+  unarchive: (conversation_id) => apiCall("conversation.unarchive", { conversation_id }),
+  rename: (conversation_id, title) => apiCall("conversation.rename", { conversation_id, title }),
+  delete: (conversation_id) => apiCall("conversation.delete", { conversation_id }),
 };
 
 export const agent = {
@@ -78,6 +112,7 @@ export const log = {
 export const config = {
   get: (agent_profile = "default") => apiCall("config.get", { agent_profile }),
   tools: () => apiCall("config.tools"),
+  csrf: () => apiCall("config.csrf"),
 };
 
 export const memory = {

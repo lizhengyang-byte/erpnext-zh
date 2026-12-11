@@ -156,7 +156,7 @@ def create_demo_user(
 def seed_demo_data():
     """为演示准备一份开箱即用的样例数据（幂等，可重复执行）。
 
-    - 创建 AI Agent Profile「default」（填好 DeepSeek 兼容参数，api_key 留空由用户自填）；
+    - 创建 AI Agent Profile「default」（填好火山方舟 Coding 兼容参数，api_key 留空由用户自填）；
     - 把 28 个内置工具同步进 AI Tool Registry，让工具白名单列表页有数据可看。
     """
     from erpnext_ai.core.tool_registry import all_tools
@@ -168,8 +168,8 @@ def seed_demo_data():
                 "doctype": "AI Agent Profile",
                 "name": "default",
                 "llm_provider": "DeepSeek",
-                "model": "deepseek-chat",
-                "base_url": "https://api.deepseek.com/v1",
+                "model": "ark-code-latest",
+                "base_url": "https://ark.cn-beijing.volces.com/api/coding/v3",
                 "api_key": "",
                 "temperature": 0.7,
                 "max_tokens": 4096,
