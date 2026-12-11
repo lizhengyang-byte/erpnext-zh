@@ -37,7 +37,7 @@
    "fieldname": "event",
    "fieldtype": "Select",
    "label": "事件",
-   "options": "llm_call\ntool_call\ntool_result\nerror\nplan"
+   "options": "llm_call\ntool_call\ntool_result\nerror\nplan\napproval"
   },
   {
    "fieldname": "payload",

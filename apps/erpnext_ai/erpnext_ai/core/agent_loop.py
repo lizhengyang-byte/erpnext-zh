@@ -45,6 +45,12 @@ class AgentRunner:
     def _log(self, event, payload, latency_ms=0, task=None):
         """写一条 ai_run_log。"""
         self.step += 1
+        # payload 是 JSON 字段；工具结果里可能含 datetime/date 等不可 JSON 化的
+        # 对象（如 list_work_orders 返回的 planned_start_date），先序列化成
+        # 字符串再落库，否则 Frappe 校验报「Object of type datetime is not
+        # JSON serializable」（真机测试暴露）。
+        if payload is not None and not isinstance(payload, str):
+            payload = json.dumps(payload, ensure_ascii=False, default=str)
         frappe.get_doc(
             {
                 "doctype": "AI Run Log",

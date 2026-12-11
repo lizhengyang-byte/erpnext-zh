@@ -79,6 +79,13 @@ def approve(task_id=None, approved=True):
         from erpnext_ai.core import tool_registry
 
         pending = task.pending_tool
+        # pending_tool 是 JSON 字段，读回是字符串，需先反序列化成 dict
+        # （否则 pending.get("tool") 抛「'str' object has no attribute 'get'」）。
+        if isinstance(pending, str):
+            try:
+                pending = json.loads(pending)
+            except (TypeError, ValueError):
+                pending = {}
         try:
             result = tool_registry.execute_tool(
                 pending.get("tool"),
