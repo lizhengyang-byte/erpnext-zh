@@ -1,0 +1,16 @@
+[project]
+name = "erpnext-ai"
+version = "0.1.0"
+description = "ERPNext 原生 AI 智能体 App：通过 API 接入大模型，实现 ERP 自动化管理"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "erpnext-ai" }]
+license = { text = "MIT" }
+dependencies = [
+    "frappe",
+    "requests",
+]
+
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"

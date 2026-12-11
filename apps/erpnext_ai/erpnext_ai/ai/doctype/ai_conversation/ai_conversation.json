@@ -1,0 +1,84 @@
+﻿{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:CONV-{#####}",
+ "creation": "2026-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "agent_profile",
+  "user",
+  "title",
+  "status",
+  "section_break_ts",
+  "created_at",
+  "updated_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "agent_profile",
+   "fieldtype": "Link",
+   "label": "智能体配置",
+   "options": "AI Agent Profile",
+   "reqd": 1
+  },
+  {
+   "fieldname": "user",
+   "fieldtype": "Link",
+   "label": "发起用户",
+   "options": "User"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "会话标题"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "状态",
+   "options": "active\narchived",
+   "default": "active"
+  },
+  {
+   "fieldname": "section_break_ts",
+   "fieldtype": "Section Break",
+   "label": "审计"
+  },
+  {
+   "fieldname": "created_at",
+   "fieldtype": "Datetime",
+   "label": "创建时间"
+  },
+  {
+   "fieldname": "updated_at",
+   "fieldtype": "Datetime",
+   "label": "更新时间"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI",
+ "name": "AI Conversation",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

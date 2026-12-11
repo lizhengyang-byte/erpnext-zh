@@ -1,0 +1,7 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 前端构建产物（由 frontend/.gitignore 已覆盖 node_modules/dist，此处兜底）
+node_modules/

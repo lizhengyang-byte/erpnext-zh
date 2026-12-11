@@ -1,0 +1,101 @@
+﻿{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:TASK-{#####}",
+ "creation": "2026-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "conversation",
+  "parent_task",
+  "title",
+  "status",
+  "column_break_1",
+  "plan_json",
+  "pending_tool",
+  "result",
+  "created_at",
+  "finished_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "conversation",
+   "fieldtype": "Link",
+   "label": "关联会话",
+   "options": "AI Conversation"
+  },
+  {
+   "fieldname": "parent_task",
+   "fieldtype": "Link",
+   "label": "父任务",
+   "options": "AI Task"
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "任务标题"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "状态",
+   "options": "pending\nrunning\npending_approval\ndone\nfailed\nskipped",
+   "default": "pending"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "plan_json",
+   "fieldtype": "JSON",
+   "label": "规划详情"
+  },
+  {
+   "fieldname": "pending_tool",
+   "fieldtype": "JSON",
+   "label": "待审批工具",
+   "description": "高危工具待人工审批时，记录待执行的 tool 与 args，审批通过后重放执行"
+  },
+  {
+   "fieldname": "result",
+   "fieldtype": "Long Text",
+   "label": "执行结果"
+  },
+  {
+   "fieldname": "created_at",
+   "fieldtype": "Datetime",
+   "label": "创建时间"
+  },
+  {
+   "fieldname": "finished_at",
+   "fieldtype": "Datetime",
+   "label": "完成时间"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI",
+ "name": "AI Task",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

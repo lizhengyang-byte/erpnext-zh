@@ -1,0 +1,87 @@
+﻿{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "format:LOG-{#####}",
+ "creation": "2026-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "conversation",
+  "task",
+  "step",
+  "event",
+  "payload",
+  "column_break_1",
+  "latency_ms",
+  "created_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "conversation",
+   "fieldtype": "Link",
+   "label": "关联会话",
+   "options": "AI Conversation"
+  },
+  {
+   "fieldname": "task",
+   "fieldtype": "Link",
+   "label": "关联任务",
+   "options": "AI Task"
+  },
+  {
+   "fieldname": "step",
+   "fieldtype": "Int",
+   "label": "循环步数"
+  },
+  {
+   "fieldname": "event",
+   "fieldtype": "Select",
+   "label": "事件",
+   "options": "llm_call\ntool_call\ntool_result\nerror\nplan"
+  },
+  {
+   "fieldname": "payload",
+   "fieldtype": "JSON",
+   "label": "事件负载"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "latency_ms",
+   "fieldtype": "Int",
+   "label": "耗时(ms)"
+  },
+  {
+   "fieldname": "created_at",
+   "fieldtype": "Datetime",
+   "label": "创建时间"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI",
+ "name": "AI Run Log",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

@@ -1,0 +1,5 @@
+node_modules
+dist
+../public/erpnext_ai
+*.local
+.DS_Store

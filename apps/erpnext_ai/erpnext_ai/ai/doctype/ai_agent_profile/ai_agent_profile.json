@@ -1,0 +1,130 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "prompt",
+ "creation": "2026-01-01 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "name",
+  "llm_provider",
+  "model",
+  "base_url",
+  "api_key",
+  "column_break_1",
+  "temperature",
+  "max_tokens",
+  "memory_enabled",
+  "section_break_prompt",
+  "system_prompt",
+  "section_break_tools",
+  "tool_whitelist",
+  "timestamps"
+ ],
+ "fields": [
+  {
+   "fieldname": "name",
+   "fieldtype": "Data",
+   "label": "配置名",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "llm_provider",
+   "fieldtype": "Data",
+   "label": "模型供应商",
+   "description": "自由文本，如 OpenAI / DeepSeek / Moonshot / Ollama（不建独立 LLM Provider DocType）"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "模型名",
+   "description": "如 gpt-4o / deepseek-chat"
+  },
+  {
+   "fieldname": "base_url",
+   "fieldtype": "Data",
+   "label": "Base URL",
+   "description": "OpenAI 兼容 endpoint，如 https://api.deepseek.com/v1"
+  },
+  {
+   "fieldname": "api_key",
+   "fieldtype": "Password",
+   "label": "API Key",
+   "description": "加密存储，不落明文"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "temperature",
+   "fieldtype": "Float",
+   "label": "采样温度",
+   "default": "0.2"
+  },
+  {
+   "fieldname": "max_tokens",
+   "fieldtype": "Int",
+   "label": "最大输出 token",
+   "default": "4096"
+  },
+  {
+   "fieldname": "memory_enabled",
+   "fieldtype": "Check",
+   "label": "启用长期记忆",
+   "default": "0"
+  },
+  {
+   "fieldname": "section_break_prompt",
+   "fieldtype": "Section Break",
+   "label": "系统提示词"
+  },
+  {
+   "fieldname": "system_prompt",
+   "fieldtype": "Text",
+   "label": "系统提示词"
+  },
+  {
+   "fieldname": "section_break_tools",
+   "fieldtype": "Section Break",
+   "label": "工具白名单"
+  },
+  {
+   "fieldname": "tool_whitelist",
+   "fieldtype": "Table",
+   "label": "工具白名单",
+   "options": "AI Tool Whitelist Item"
+  },
+  {
+   "fieldname": "timestamps",
+   "fieldtype": "Section Break",
+   "label": "审计"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-01-01 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "AI",
+ "name": "AI Agent Profile",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
