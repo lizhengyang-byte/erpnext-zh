@@ -108,8 +108,8 @@ curl -X POST http://<site>/api/method/erpnext_ai.api.agent.run \
 
 ## 说明
 
-- SSE 流式（`agent.run_stream`）当前返回非流式占位，后续阶段接入；
-- 数字人配置返回默认占位，后续阶段接入；
+- SSE 流式（`agent.run_stream`）后端已实现（事件流：`plan` / `tool_call` / `tool_result` / `token` / `done`），待真实 LLM Key 端到端实测、前端未接入；
+- 数字人配置返回默认占位（`default.model3.json` 待补），后续阶段接入；
 - 记忆检索当前用文本匹配 + importance 排序，`embedding` 字段预留向量化能力；
 - **生产排产前置**（测试报告 P8）：让智能体跑通「生产计划 → 工单 → 排程」，主数据需满足——BOM 已提交且开启 `with_operations`、BOM 物料/原材料指定 `source_warehouse`（或物料「Item Default」默认仓库）、公司已设 `default_wip_warehouse` 等默认仓库。`erpnext_ai.setup.complete_setup` 已自动补齐公司默认仓库。
 
