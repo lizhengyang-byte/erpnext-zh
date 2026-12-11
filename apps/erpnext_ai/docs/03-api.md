@@ -29,7 +29,7 @@
 ### `agent.run_stream`
 - 参数：`conversation_id`、`message`
 - 返回：SSE 流（事件见 02 契约 §三）
-- 状态：✅ 后端已实现，前端未接、未真机验证
+- 状态：✅ 后端已实现并经真机验证（火山方舟 Coding Plan，事件流 plan/tool_call/tool_result/token/done 完整、中文正常），前端未接入
 
 ### `agent.approve`
 - 参数：`task_id`、`approved`
