@@ -54,6 +54,14 @@ def _enable_manufacturing_operations():
         )
 
 
+def _set_default_language(lang="zh"):
+    """把站点默认语言设为简体中文（System Settings.language + lang 默认值）。"""
+    if not frappe.db.get_single_value("System Settings", "language"):
+        frappe.db.set_value("System Settings", "System Settings", "language", lang)
+    if frappe.db.get_default("lang") != lang:
+        frappe.db.set_default("lang", lang)
+
+
 def complete_setup(
     company_name="测试公司",
     country="China",
@@ -90,6 +98,8 @@ def complete_setup(
 
     _enable_manufacturing_operations()
 
+    _set_default_language("zh")
+
     company = (
         frappe.db.get_value("Company", {"company_name": company_name}, "name")
         or frappe.defaults.get_global_default("company")
@@ -120,6 +130,7 @@ def create_demo_user(
         user = frappe.get_doc("User", email)
         user.enabled = 1
         user.new_password = password
+        user.language = "zh"
         # 确保拥有 System Manager 角色
         if not any(r.role == role for r in (user.get("roles") or [])):
             user.append("roles", {"role": role})
@@ -131,6 +142,7 @@ def create_demo_user(
                 "email": email,
                 "first_name": first_name,
                 "new_password": password,
+                "language": "zh",
                 "send_welcome_email": 0,
                 "roles": [{"role": role}],
             }

@@ -49,7 +49,7 @@ bench --site <site> install-app erpnext_ai
 需要补跑建站 + 创建演示账号（幂等，可重复执行）：
 
 ```bash
-# 一键完成 ERPNext 建站（Setup Wizard + 建站标记 + 公司默认仓库）
+# 一键完成 ERPNext 建站（Setup Wizard + 建站标记 + 公司默认仓库 + 默认语言设为简体中文）
 bench --site <site> execute erpnext_ai.setup.complete_setup
 
 # 创建拥有全部权限的演示账号（默认 demo@example.com / Demo@1234）
