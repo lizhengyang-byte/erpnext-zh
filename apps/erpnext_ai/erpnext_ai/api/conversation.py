@@ -4,9 +4,36 @@
 对应契约 §1：create / list / history，另提供归档、重命名、删除等会话管理能力。
 """
 
+import json
+
 import frappe
 
 from erpnext_ai.api._security import get_owned_conversation
+
+
+def _parse_tool_calls(raw):
+    """把 AI Message.tool_calls（JSON 字符串，OpenAI 格式）规整成前端需要的
+    [{tool, args}] 列表，避免前端把字符串当数组逐字符遍历（渲染出一堆 🔧 空芯片）。
+    """
+    if not raw:
+        return []
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except (ValueError, TypeError):
+            return []
+    out = []
+    for tc in raw or []:
+        if not isinstance(tc, dict):
+            continue
+        fn = tc.get("function") or {}
+        out.append(
+            {
+                "tool": fn.get("name") or tc.get("tool") or "?",
+                "args": fn.get("arguments") or tc.get("args") or "",
+            }
+        )
+    return out
 
 
 def _envelope(data=None, error=None):
@@ -87,7 +114,7 @@ def history(conversation_id=None):
                     "id": m["name"],
                     "role": m["role"],
                     "content": m["content"],
-                    "tool_calls": m["tool_calls"] or [],
+                    "tool_calls": _parse_tool_calls(m["tool_calls"]),
                     "created_at": m["created_at"],
                 }
                 for m in msgs

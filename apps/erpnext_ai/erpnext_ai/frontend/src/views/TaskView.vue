@@ -4,6 +4,7 @@
 import { ref, onMounted, computed } from "vue";
 import { usePanelStore } from "@/stores/panel";
 import { useChatStore } from "@/stores/chat";
+import TaskNode from "@/components/TaskNode.vue";
 
 const panel = usePanelStore();
 const chat = useChatStore();

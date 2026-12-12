@@ -16,6 +16,12 @@ const speaking = ref(false); // 是否正在语音播报
 const modelUrl = computed(() => panel.humanConfig?.model_url || "");
 const hasModel = computed(() => !!modelUrl.value);
 
+// 只展示用户/助手的文字消息，隐藏工具调用与工具结果的原始 JSON，
+// 让数字人对话区只呈现自然的问答，而不是内部工具调用痕迹。
+const recentMessages = computed(() =>
+  chat.messages.filter((m) => m.role === "user" || m.role === "assistant").slice(-8)
+);
+
 // 浏览器语音合成（Web Speech API，可选）
 function speak(text) {
   if (!("speechSynthesis" in window)) return;
@@ -62,7 +68,7 @@ onMounted(async () => {
     <div class="human-chat">
       <div class="messages">
         <div
-          v-for="m in chat.messages.slice(-8)"
+          v-for="m in recentMessages"
           :key="m.id"
           class="line"
           :class="m.role"
